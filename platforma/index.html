@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yutuqlar platformasi</title>
+<meta name="claude:search" content="Tadbirlar taqvimi va o'quvchilar portfoliosi platformasi. Tadbir havolasini qo'shsangiz, Claude uni o'rganib post tayyorlaydi, mos o'quvchilarni avtomatik ro'yxatga oladi va natijalarni portfolioga kiritadi. Oylik taqvimda har bir tadbir turi ko'rinadi, ustiga borganda yutuqlar va ro'yxatdan o'tish havolasi chiqadi. Portfolio ingliz, rus, nemis, koreys va arab tillarida PDF shaklida yuklanadi. Izlovchi agent kuzatiladigan saytlardan yoshlar uchun mos tadbirlarni topib, tasdiqlash uchun ro'yxatga qo'yadi. Bitiruvchilar bo'limida qabul taqvimi, O'zbekiston universitetlari, qo'shma dasturlar filtri, imtiyozlar, bandlik ko'rsatkichlari, QS top-100 va tayyorgarlik qo'llanmasi bor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday school tool for pupils and teachers: friendly, bright, still orderly
+   IDEA a school exercise book: squared paper, coloured stickers per event type, a gold-star mascot owl
+   PICTURE the month calendar as notebook squares with stickers; owl holding a trophy in the yellow cover band
+   COLOUR sunflower cover #ffd23f, ink #1d1b4b, tomato #ff5d47, mint #2ec4a0, sky #3a86ff; night = green chalkboard
+   TYPE Fredoka 600 display + Nunito text
+   LAYOUT cover band with title, owl and sticker figures, pill tabs; full-width notebook calendar; phone: agenda list */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#183a32);--grid:light-dark(#e3ecf7,#24493f);--ink:light-dark(#1d1b4b,#f1f6ef);--mut:light-dark(#5d5a86,#b7cbc2);--line:light-dark(#d9e2ee,#2f5a4e);--panel:light-dark(#ffffff,#1f463c);--cover:light-dark(#ffd23f,#0f2a24);--coverInk:light-dark(#1d1b4b,#fff6d6);--tomato:#ff5d47;--mint:#2ec4a0;--sky:#3a86ff;--today:light-dark(#fff1b8,#2c5a3f);--shadow:light-dark(#1d1b4b,#05130f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--cover);color:var(--coverInk);border-bottom:4px solid var(--ink);position:relative;overflow:hidden}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center}
+header h1{font-size:clamp(34px,5vw,54px);text-wrap:balance}
+header p{margin:8px 0 0;max-width:52ch;font-weight:600;opacity:.85}
+.hero{display:flex;align-items:end;gap:18px}
+.owl{width:clamp(120px,14vw,170px);height:auto;flex:none}
+.figs{display:grid;gap:10px}
+.figs div{background:var(--panel);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:8px 14px;box-shadow:4px 4px 0 var(--shadow);display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.figs div:nth-child(1){transform:rotate(-2deg)}.figs div:nth-child(2){transform:rotate(1.5deg)}.figs div:nth-child(3){transform:rotate(-1deg)}
+.figs b{font:600 28px/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;font-weight:700}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav a{color:var(--coverInk);text-decoration:none;padding:8px 18px;border-radius:999px;border:3px solid var(--coverInk);font:600 17px Fredoka,sans-serif;min-height:44px;display:inline-flex;align-items:center;background:color-mix(in srgb,var(--panel) 35%,transparent)}
+nav a:hover{background:var(--panel);color:var(--ink)}
+nav a[aria-current=page]{background:var(--ink);color:var(--cover);border-color:var(--ink);box-shadow:3px 3px 0 var(--tomato)}
+:root[data-theme=dark] nav a[aria-current=page]{background:#ffd23f;color:#1d1b4b;border-color:#ffd23f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav a[aria-current=page]{background:#ffd23f;color:#1d1b4b;border-color:#ffd23f}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.note{font-size:14px;color:var(--mut)}
+.mode{background:var(--mint);color:#06281f;padding:8px max(5vw,16px);font-size:14px;font-weight:700;display:none}
+section[hidden]{display:none}
+button,.btn{font:700 15px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-shadow:3px 3px 0 var(--shadow)}
+button:active,.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.pri{background:var(--tomato);color:#fff;border-color:var(--ink)}
+button:disabled{opacity:.55;cursor:wait}
+input,select,textarea{font:16px Nunito,sans-serif;color:var(--ink);background:var(--panel);border:2px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{resize:vertical;line-height:1.5}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.calhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.calhead h2{font-size:clamp(28px,3.4vw,40px)}
+.calhead .ctl{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--panel);border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--shadow)}
+.dow{font:600 15px Fredoka,sans-serif;padding:8px 10px;background:var(--ink);color:var(--bg)}
+.dow:nth-child(n+6){color:var(--tomato)}
+.day{min-height:122px;padding:6px;border-right:1px dashed var(--line);border-bottom:1px dashed var(--line);display:flex;flex-direction:column;gap:5px}
+.day:nth-child(7n){border-right:0}
+.day.out{background:color-mix(in srgb,var(--grid) 45%,transparent);color:var(--mut)}
+.day.now{background:var(--today)}
+.day.now .dn{background:var(--tomato);color:#fff;border-radius:999px;padding:0 8px;align-self:start}
+.dn{font:600 15px Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.chip{all:unset;box-sizing:border-box;display:block;cursor:pointer;border-radius:10px;padding:5px 8px;font-size:13px;line-height:1.25;background:color-mix(in srgb,var(--t) 16%,var(--panel));border:2px solid var(--t);box-shadow:2px 2px 0 color-mix(in srgb,var(--t) 55%,transparent);color:var(--ink)}
+.chip:nth-of-type(2n){transform:rotate(-1deg)}.chip:nth-of-type(2n+1){transform:rotate(.8deg)}
+.chip b{display:flex;align-items:center;gap:4px;color:var(--t);font:600 13px Fredoka,sans-serif}
+:root[data-theme=dark] .chip b{color:color-mix(in srgb,var(--t) 45%,#fff)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip b{color:color-mix(in srgb,var(--t) 45%,#fff)}}
+.chip span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.chip:focus-visible{outline:3px solid var(--sky)}
+.dl{font-size:12px;color:light-dark(#d4321c,#ff9c8c);font-weight:800}
+.agenda{display:none}
+.below{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;margin-top:32px}
+.box{background:var(--panel);border:3px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--shadow)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px;font:600 15px Fredoka,sans-serif;padding:5px 12px;border-radius:999px;color:var(--t);background:color-mix(in srgb,var(--t) 14%,var(--panel));border:2px solid var(--t)}
+:root[data-theme=dark] .legend span{color:color-mix(in srgb,var(--t) 45%,#fff)}
+h3{font-size:22px;margin-bottom:8px}
+.watch{list-style:none;padding:0;margin:0}
+.watch li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
+.watch li:last-child{border-bottom:0}
+.watch .d{font:600 16px Fredoka,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;width:5.5em}
+.tag{display:inline-flex;align-items:center;gap:5px;font:600 13px Fredoka,sans-serif;padding:3px 10px;border-radius:999px;white-space:nowrap;border:2px solid var(--ink)}
+.tag.warn{background:var(--tomato);color:#fff}
+.tag.ok{background:var(--mint);color:#06281f}
+.tag.wait{background:var(--panel);color:var(--ink)}
+.tt{background:var(--t);color:#fff;border-color:var(--t)}
+#pop{position:absolute;z-index:20;width:min(340px,92vw);background:var(--panel);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--shadow);padding:16px;display:none}
+#pop h4{margin:8px 0 6px;font-size:20px;line-height:1.15}
+#pop ul{margin:6px 0 12px;padding:0;list-style:none;font-size:15px;display:grid;gap:4px}
+#pop li{display:flex;gap:8px;align-items:center}
+.medal{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font:600 13px Fredoka,sans-serif;color:#1d1b4b;border:2px solid #1d1b4b;flex:none}
+.m1{background:#ffd23f}.m2{background:#d7dde8}.m3{background:#f0a868}.m0{background:var(--mint)}
+#pop .row{display:flex;gap:8px;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.form{display:grid;gap:14px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px}
+.card{background:var(--panel);border:3px solid var(--ink);border-radius:18px;padding:20px;box-shadow:5px 5px 0 var(--shadow)}
+.post{white-space:pre-wrap;font-size:15px}
+.msg{font-size:14px;min-height:1.4em;font-weight:700}
+.msg.err{color:#d4321c}
+.slist{display:grid;gap:12px}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:14px;background:var(--panel);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--shadow)}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:600 19px Fredoka,sans-serif;color:#fff;border:3px solid var(--ink)}
+.st .ints{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.stars{color:#e0a500;font-weight:800}
+.cb{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:4px 12px;border:2px solid var(--line);border-radius:999px;cursor:pointer;min-height:38px;background:var(--panel)}
+.cb:has(input:checked){border-color:var(--ink);background:color-mix(in srgb,var(--mint) 25%,var(--panel))}
+.cb input{width:auto;min-height:0;accent-color:var(--tomato)}
+.fz{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+.flist{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.fd{background:var(--panel);border:3px solid var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:5px 5px 0 var(--t)}
+.fd h4{font-size:20px;line-height:1.15}
+.fd .meta{display:grid;gap:2px;font-size:14px;color:var(--mut)}
+.fd .meta b{color:var(--ink);font-weight:700}
+.fd .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.sites{display:grid;gap:4px}
+.site{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
+.site a{color:inherit;font-size:13px;overflow-wrap:anywhere}
+.site .note{grid-column:1/-1}
+[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:start}
+.sheet{background:#fff;color:#1d1b4b;border-radius:18px;border:3px solid #1d1b4b;padding:clamp(18px,3vw,36px);box-shadow:6px 6px 0 #1d1b4b;font-family:Nunito,"Noto Sans KR","Noto Naskh Arabic",sans-serif}
+.sheet .hd{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.sheet .hd .av{width:64px;height:64px;font-size:26px;border-color:#1d1b4b}
+.sheet h2{font-size:32px;color:#1d1b4b}
+.sheet .sub{color:#5d5a86;margin:4px 0 0;font-weight:600}
+.sheet .nums{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.sheet .nums div{background:#fff1b8;border:2px solid #1d1b4b;border-radius:14px;padding:8px 14px;font-weight:700}
+.sheet .nums div:nth-child(2){background:#d4f5ea}
+.sheet .nums b{font:600 30px Fredoka,sans-serif;display:block;line-height:1}
+.sheet h3{color:#1d1b4b}
+.ach{display:grid;gap:0}
+.ach div{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:2px dashed #d9e2ee;align-items:baseline}
+.ach time{font-variant-numeric:tabular-nums;color:#5d5a86;font-size:14px;white-space:nowrap}
+.ach small{display:block;color:#5d5a86}
+.ach a{color:#3a5bd9;font-size:13px;overflow-wrap:anywhere}
+.res{font-weight:800;white-space:nowrap}
+.res.w{color:#d4321c}
+#pdfSheet{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1d1b4b;padding:48px;font:14px/1.5 Nunito,"Noto Sans KR","Noto Naskh Arabic",sans-serif}
+#pdfSheet .sheet{box-shadow:none}
+#pdfSheet[dir=rtl] .sheet{font-family:"Noto Naskh Arabic",Nunito,sans-serif}
+dialog{border:3px solid var(--ink);border-radius:20px;padding:0;width:min(720px,94vw);max-height:90vh;background:var(--panel);color:var(--ink);box-shadow:8px 8px 0 var(--shadow)}
+dialog::backdrop{background:rgba(29,27,75,.55)}
+.dlg{padding:22px;display:grid;gap:14px}
+.dlg h2{font-size:28px}
+.regs{width:100%;border-collapse:collapse;font-size:14px}
+.regs td,.regs th{padding:8px 6px;border-bottom:2px dashed var(--line);text-align:start;vertical-align:middle}
+.regs select,.regs input{min-height:38px;padding:6px 8px;font-size:15px}
+.empty{padding:22px;border:3px dashed var(--line);border-radius:18px;color:var(--mut);background:var(--panel);font-weight:600}
+.secttl{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+.gradhero{background:color-mix(in srgb,var(--mint) 22%,var(--bg));border-bottom:3px solid var(--ink)}
+.gnav{display:flex;gap:8px;padding-bottom:4px}
+.gnav button{flex:none;min-height:40px;border-radius:999px}
+.gstack{display:grid;gap:40px}
+.gsec{scroll-margin-top:16px}
+.ghd{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.ghd h3{font-size:clamp(24px,2.6vw,30px);margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters input,.filters select{width:auto;flex:1 1 12em;min-width:10em}
+.filters.wide{margin-bottom:12px}
+.filters .cb{flex:none;white-space:nowrap}.filters .cb input{flex:none;min-width:0}
+.newsgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.nw{background:var(--panel);border:3px solid var(--ink);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:4px 4px 0 var(--shadow)}
+.nw h4{font-size:17px;line-height:1.2}.nw h4 a{color:inherit}
+.nw p{margin:0;font-size:14px}
+.admwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tl li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;background:var(--panel);border:3px solid var(--ink);border-radius:16px;padding:12px;box-shadow:4px 4px 0 var(--shadow)}
+.tl li.past{opacity:.6}
+.tld{display:grid;align-content:start;text-align:center;background:var(--cover);color:var(--coverInk);border-radius:12px;padding:6px 4px;border:2px solid var(--ink)}
+.tld b{font:600 17px/1.1 Fredoka,sans-serif}.tld span{font-size:13px;font-weight:700}
+.tlh{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.tlt{font:600 17px Fredoka,sans-serif}
+.tl .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.tl .row button{min-height:36px;padding:0 12px;font-size:14px}
+.tv{margin-top:44px}.tvlead{max-width:820px;color:var(--ink2,#4f5f58);margin:6px 0 18px}
+.tvme{border:2px dashed #c9d6cf;border-radius:16px;padding:16px 18px;margin-bottom:20px;background:#fbfdfb}
+.tvme h3{margin:0 0 8px;font-size:17px}.tvme ul{margin:6px 0 0;padding-left:20px}.tvme li{margin:4px 0}
+.tvbars{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.tvbars span{border-radius:99px;padding:4px 10px;font-size:13px;color:#fff;font-weight:600}
+.tvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.tvc{border-radius:16px;background:#fff;border:1px solid #e3ebe6;border-top:6px solid var(--c);padding:16px 18px;box-shadow:0 2px 0 #e3ebe6}
+.tvc h3{margin:0 0 4px;font-size:18px}.tvc .why{color:#33433c;margin:0 0 10px}
+.tvc h4{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--c)}
+.tvc ol,.tvc ul{margin:0;padding-left:20px}.tvc li{margin:3px 0;font-size:14.5px}
+.tvc .ex{background:#f5f8f6;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.tvc .ex a{word-break:break-word}.tvc .job{font-size:13.5px;color:#4f5f58;margin-top:10px}
+.kbox{border-radius:18px;background:#fff;border:1px solid #e3ebe6;padding:18px 20px;margin-bottom:20px}.kbox h3{margin:0 0 4px}
+.kbars{display:flex;align-items:flex-end;gap:14px;height:270px;padding:10px 4px 0;border-bottom:2px solid #e3ebe6}
+.kbar{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-decoration:none;color:inherit;text-align:center}
+.kbar b{font:600 18px Fredoka,sans-serif;color:var(--c)}.kbar em{font-style:normal;font-size:22px;margin-top:6px}
+.kcol{display:block;width:70%;max-width:90px;height:var(--h);background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));border-radius:12px 12px 4px 4px;transform-origin:bottom;animation:kgrow .9s cubic-bezier(.2,.8,.2,1) var(--d) both}
+.kbar:hover .kcol{filter:brightness(1.1);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}
+.kbar small{display:block;font-size:12.5px;line-height:1.25;margin-top:4px;min-height:32px}
+@keyframes kgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.kkd{margin-top:14px}.kkd summary{cursor:pointer;font-weight:600}.kknow{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}.kknow label{font-size:13.5px}
+.kback{display:inline-block;margin-bottom:6px}.ktabs{display:flex!important;flex-wrap:wrap!important;gap:6px;margin:8px 0 18px!important}
+.ktabs a{border:1px solid #d5e0da;border-radius:99px;padding:5px 11px;font-size:13.5px;text-decoration:none;color:inherit;background:#fff}.ktabs a[aria-current]{background:#1b2a4a;color:#fff;border-color:#1b2a4a}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.kwide{grid-column:1/-1}
+.kcard{background:#fff;border:1px solid #e3ebe6;border-radius:18px;padding:18px 20px}.kcard h3{margin:0 0 10px}.kcard h4{margin:14px 0 6px;font-size:14px}
+.kcard ul{margin:0;padding-left:20px}.kcard li{margin:3px 0}
+.kmeter{height:14px;border-radius:99px;background:#eef3f0;overflow:hidden}.kmeter div{height:100%;border-radius:99px}.klv{margin:8px 0}
+.kparts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kparts div{background:#f5f8f6;border-radius:12px;padding:10px}.kparts span{display:block;font-size:12.5px;color:#4f5f58}.kparts b{font:600 22px Fredoka,sans-serif}.kparts small{display:block;font-size:12px;color:#4f5f58}
+.kgap{color:#c0392b}
+.kroad{list-style:none;padding:0;margin:0;border-left:3px solid #d5e0da}.kroad>li{position:relative;padding:0 0 14px 18px}.kroad>li:before{content:'';position:absolute;left:-9px;top:3px;width:15px;height:15px;border-radius:50%;background:#2b50d8;border:3px solid #fff}
+.kroad p{margin:4px 0}.kuni{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kuni small{font-weight:600;color:#4f5f58}
+.kcols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ksal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13.5px;padding:3px 6px;border-radius:8px}
+.ksal i{display:block;height:10px;border-radius:99px;background:#b9c9c1}.ksal.on{background:#fff4d6;font-weight:600}.ksal.on i{background:#d98b00}.ksal b{font-weight:600;white-space:nowrap}
+.kdem{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kdem>b{color:#fff;border-radius:99px;padding:5px 14px}
+.kchips{display:flex;flex-wrap:wrap;gap:8px}.kchips span{background:#eef1fb;color:#1b2a4a;border-radius:99px;padding:5px 12px;font-size:13.5px}
+.kpdf{background:#c0392b;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700}
+@media(max-width:760px){.kgrid,.kcols,.kuni{grid-template-columns:1fr}.kparts{grid-template-columns:1fr}.kbars{gap:6px;height:240px}.kbar small{font-size:11px}.ksal{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) auto;font-size:12.5px}}
+.otstat{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0 0}.otstat div{background:#fff;border:1px solid #e3ebe6;border-radius:14px;padding:10px 12px;font-size:13px;color:#4f5f58}.otstat b{display:block;font:600 26px Fredoka,sans-serif;color:#1b2a4a}
+.ottabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.ottabs button{border:2px solid var(--c);background:#fff;color:#1b2a4a;border-radius:99px;padding:5px 12px;font-size:13.5px;cursor:pointer}.ottabs button b{color:var(--c)}.ottabs button[aria-pressed]{background:var(--c);color:#fff}.ottabs button[aria-pressed] b{color:#fff}
+.otlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;max-height:560px;overflow:auto;padding:2px}
+.otm{background:#fff;border:1px solid #e3ebe6;border-left:5px solid var(--c);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}.otm b{font-size:14.5px;line-height:1.3}.otm small{color:#4f5f58;font-size:12.5px}.otm a{font-size:13px;word-break:break-all}.otk{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--c)}
+.otinfo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 6px}.otinfo>div{background:#fff;border:1px solid #e3ebe6;border-radius:14px;padding:12px 16px}.otinfo h4{margin:0 0 6px}.otinfo ul,.otinfo ol{margin:0;padding-left:20px}.otinfo li{margin:3px 0;font-size:14px}
+.otsrc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.otsrc a{display:block;background:#fff;border:1px solid #e3ebe6;border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}.otsrc a b{display:block;color:#2b50d8}.otsrc a span{font-size:13px;color:#4f5f58}
+@media(max-width:760px){.otstat{grid-template-columns:repeat(2,1fr)}.otinfo{grid-template-columns:1fr}}
+.otf{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:14px 0 4px;background:#fff;border:1px solid #e3ebe6;border-radius:14px;padding:12px}
+.otf .of{display:flex;flex-direction:column;font-size:12.5px;font-weight:600;gap:4px;flex:1 1 170px;min-width:150px}.otf .of select,.otf .of input{font-weight:400}
+.ofmore{border:2px dashed #2b50d8;background:#eef1fb;color:#2b50d8;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;flex:none}
+.ofx{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;border-top:1px dashed #d5e0da;padding-top:10px}
+.otm dl{margin:4px 0;display:grid;gap:2px}.otm dl div{display:flex;gap:6px;font-size:12.5px}.otm dt{color:#4f5f58;flex:none}.otm dt:after{content:':'}.otm dd{margin:0}
+.otm.nw{background:#fffaf0;border-color:#f2c94c}.otm em{font-style:normal;color:#c0392b}.otmeta{color:#7a8a83;font-size:11.5px}.otact{display:flex;gap:6px;margin-top:4px}.otact button{flex:1;font-size:13px;padding:5px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:#1b2a4a;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:99;transition:.25s;pointer-events:none;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+.ysec{margin-bottom:30px}
+.ytabs{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;margin:0!important}
+.ytabs a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:3px solid var(--t);border-radius:999px;background:color-mix(in srgb,var(--t) 14%,var(--panel));color:var(--ink);font:600 15px Fredoka,sans-serif;text-decoration:none;box-shadow:3px 3px 0 var(--shadow)}
+.ytabs a b{background:var(--t);color:#fff;border-radius:999px;padding:0 7px;font-size:13px}
+.ytabs a[aria-current]{background:var(--t);color:#fff}.ytabs a[aria-current] b{background:#fff;color:var(--t)}
+.ytabs .ic,.ych .ic{width:18px;height:18px}
+.yslides{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,calc((100% - 48px)/4));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 16px}
+.ycard{scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;background:var(--panel);color:var(--ink);text-decoration:none;border:3px solid var(--ink);border-top:12px solid var(--t);border-radius:18px;padding:14px;box-shadow:5px 5px 0 var(--shadow);transition:transform .15s}
+.ycard:hover,.ycard:focus-visible{transform:translateY(-3px) rotate(-.4deg)}
+.ych{display:flex;align-items:center;gap:8px;color:var(--t);font:600 19px Fredoka,sans-serif}.ych b{color:var(--ink)}
+.ymini{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12.5px;font-weight:700}
+.ymini i{font-style:normal;padding:3px 0;border-radius:7px}.ymini .yd{color:var(--mut);font-size:11px}
+.ymini .on{background:var(--t);color:#fff}.ymini .dl{outline:2px dashed var(--t);outline-offset:-2px}.ymini .now{box-shadow:inset 0 0 0 2px var(--ink)}
+.ynext{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13.5px;font-weight:600}
+.ynext li{display:flex;gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ynext span{flex:none;color:var(--t);font-weight:800}
+.ygo{margin-top:auto;font:600 14px Fredoka,sans-serif;color:var(--t)}
+.ylist{display:grid;gap:14px}
+.yitem{display:grid;grid-template-columns:96px 1fr;gap:16px;background:var(--panel);border:3px solid var(--ink);border-left:10px solid var(--t);border-radius:18px;padding:16px;box-shadow:4px 4px 0 var(--shadow)}
+.ydate{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:14px;background:color-mix(in srgb,var(--t) 14%,var(--panel));border:2px solid var(--t);padding:8px;font-weight:700;align-self:start}
+.ydate b{font:600 38px/1 Fredoka,sans-serif;color:var(--t)}.ydate span{font-size:13px}
+.ybody{display:flex;flex-direction:column;gap:6px;min-width:0}.ybody h4{margin:0;font-size:20px}.ybody p{margin:0}
+.ybody dl{margin:2px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14.5px}.ybody dt{font-weight:800}.ybody dd{margin:0}
+@media (max-width:640px){.yslides{grid-auto-columns:82%}.yitem{grid-template-columns:1fr}.ydate{flex-direction:row;gap:8px;justify-self:start}.ydate b{font-size:26px}}
+.oppgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.op{background:var(--panel);border:3px solid var(--ink);border-left:10px solid var(--t);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:4px 4px 0 var(--shadow)}
+.op h4{margin:0;font-size:19px}.oph{display:flex;gap:6px;flex-wrap:wrap}
+.op dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14.5px}.op dt{font-weight:800}.op dd{margin:0}
+.op .izoh{margin-top:auto;padding-top:8px;border-top:2px dashed var(--line,#ccc);font-size:13.5px;overflow-wrap:anywhere}
+.unigrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.uc{background:var(--panel);border:3px solid var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:4px 4px 0 var(--shadow)}
+.uch{display:flex;gap:12px;align-items:center}.uc h4{font-size:18px;line-height:1.15}
+.uc p{margin:0;font-size:14px}
+.ucs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.uc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.gt{width:100%;border-collapse:collapse;background:var(--panel);border:3px solid var(--ink);border-radius:14px;font-size:15px}
+.gt th{background:var(--ink);color:var(--bg);text-align:start;padding:9px 8px;font:600 14px Fredoka,sans-serif;white-space:nowrap}
+.gt td{padding:8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.gt .num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw2{white-space:nowrap}
+.gt a{color:var(--sky);font-weight:700}
+.perks{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.pk{background:var(--panel);border:3px solid var(--ink);border-radius:16px;padding:14px;box-shadow:4px 4px 0 var(--mint)}
+.pk h4{font-size:18px;margin-bottom:6px}.pk p{margin:0 0 6px;font-size:14px}.pk a{font-size:13px;font-weight:700;color:var(--sky)}
+.empgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.empgrid h4{font-size:18px;margin-bottom:10px}
+.bignums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bignums div{background:var(--today);border:2px solid var(--ink);border-radius:14px;padding:10px;font-weight:700;font-size:14px}
+.bignums b{display:block;font:600 clamp(24px,3vw,32px)/1 Fredoka,sans-serif;white-space:nowrap}
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:minmax(8em,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.br i{display:block;height:18px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--bg)}
+.br em{display:block;height:100%;background:var(--mint)}
+.br b{text-align:end;font-variant-numeric:tabular-nums}
+.rules{display:grid;gap:10px}
+.rl,.pp{background:var(--panel);border:3px solid var(--ink);border-radius:16px;padding:12px 16px;box-shadow:3px 3px 0 var(--shadow)}
+.rl summary,.pp summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;min-height:32px}
+.rl summary b,.pp summary b{font:600 18px Fredoka,sans-serif}
+.rl dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:12px 0 4px;font-size:15px}
+.rl dt{font-weight:800}.rl dd{margin:0}
+.prep{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:start}
+.pp ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;cursor:pointer}
+.ck input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:var(--tomato)}
+.ck:has(input:checked){color:var(--mut);text-decoration:line-through}
+@media(max-width:900px){.admwrap,.empgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bignums{grid-template-columns:minmax(0,1fr)}.rl dl{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,1fr) 3.5em}.br i{grid-column:1/-1;grid-row:2}.gt .num{text-align:start}}
+@media(max-width:900px){.fz,.two,.pf,.below{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}.hero{justify-content:space-between}.owl{width:110px}}
+@media(max-width:600px){.grid{display:none}.agenda{display:grid;gap:10px}.ag{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:10px;padding:10px;background:var(--panel);border:2px solid var(--ink);border-radius:14px}.ag .dn{font-size:16px}.ag .chips{display:grid;gap:6px}.ach div{grid-template-columns:minmax(0,1fr) auto}.ach time{grid-column:1/-1}.regs thead{display:none}.regs tr{display:grid;padding:8px 0;border-bottom:2px dashed var(--line)}.regs td{border:0;padding:3px 0}.st{grid-template-columns:auto minmax(0,1fr)}.st>button{grid-column:1/-1}.watch li{grid-template-columns:minmax(0,1fr) auto}.watch .d{grid-column:1/-1;width:auto}}
+@media(prefers-reduced-motion:no-preference){.chip{transition:transform .15s}.chip:hover{transform:rotate(0) scale(1.04)}.owl .wing{transform-origin:70% 20%;animation:wave 2.4s ease-in-out infinite}@keyframes wave{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-14deg)}90%{transform:rotate(6deg)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-olympiad" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M8 3l4 6 4-6M12 12.5v5M10 15h4"/></symbol>
+ <symbol id="i-hackathon" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-contest" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+ <symbol id="i-conference" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/></symbol>
+ <symbol id="i-grant" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
+ <symbol id="i-sport" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9.5c5 1 12 1 17 0M3.5 14.5c5-1 12-1 17 0M12 3c-3 5-3 13 0 18M12 3c3 5 3 13 0 18"/></symbol>
+ <symbol id="i-qabul" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+ <symbol id="i-volunteer" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.2A4.4 4.4 0 0112 7a4.4 4.4 0 018 2.8C20 15.4 12 20 12 20z"/></symbol>
+</svg>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Yutuqlar platformasi</h1>
+    <p>Tadbirlar, musobaqalar va grantlar taqvimi. Ro'yxatdan o'tasan, qatnashasan, yutuqlaring portfolioga o'zi yoziladi.</p>
+   </div>
+   <div class="hero">
+    <svg class="owl" viewBox="0 0 170 180" role="img" aria-label="Kubok ushlagan boyo'g'li">
+     <ellipse cx="85" cy="172" rx="62" ry="7" fill="#1d1b4b" opacity=".18"/>
+     <path d="M30 70c0-34 24-52 55-52s55 18 55 52v52c0 30-24 46-55 46s-55-16-55-46z" fill="#7b5cff" stroke="#1d1b4b" stroke-width="4"/>
+     <path d="M30 40l14 20M140 40l-14 20" stroke="#1d1b4b" stroke-width="4" stroke-linecap="round"/>
+     <path d="M30 34l20 18-24 6zM140 34l-20 18 24 6z" fill="#7b5cff" stroke="#1d1b4b" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M52 110c0 26 14 46 33 46s33-20 33-46c0-12-15-18-33-18s-33 6-33 18z" fill="#fff1b8" stroke="#1d1b4b" stroke-width="3"/>
+     <path d="M66 118q5 4 10 0M82 128q5 4 10 0M98 118q5 4 10 0M74 140q5 4 10 0M90 140q5 4 10 0" stroke="#e0a500" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <circle cx="62" cy="72" r="21" fill="#fff" stroke="#1d1b4b" stroke-width="4"/><circle cx="108" cy="72" r="21" fill="#fff" stroke="#1d1b4b" stroke-width="4"/>
+     <circle cx="66" cy="74" r="9" fill="#1d1b4b"/><circle cx="104" cy="74" r="9" fill="#1d1b4b"/><circle cx="69" cy="71" r="3" fill="#fff"/><circle cx="107" cy="71" r="3" fill="#fff"/>
+     <path d="M78 88l7 12 7-12z" fill="#ff9f1c" stroke="#1d1b4b" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M38 28h94l-8-10H46z" fill="#1d1b4b"/><path d="M85 8l44 14-44 14-44-14z" fill="#1d1b4b"/><path d="M122 24v18" stroke="#ff5d47" stroke-width="4" stroke-linecap="round"/><circle cx="122" cy="45" r="5" fill="#ff5d47"/>
+     <g class="wing"><path d="M130 100c22-6 32-26 30-44" stroke="#1d1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M144 22h28v8c0 12-6 20-14 20s-14-8-14-20z" fill="#ffd23f" stroke="#1d1b4b" stroke-width="3.5" transform="translate(-8 0)"/>
+      <path d="M150 50v8h-6v6h16v-6h-6v-8" fill="#ffd23f" stroke="#1d1b4b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M150 28l2 4 4 .6-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.6z" fill="#fff" /></g>
+     <path d="M40 104c-12 6-16 20-12 32" stroke="#1d1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <g fill="#ff5d47"><path d="M18 14l2 5 5 1-5 2-2 5-2-5-5-2 5-1z"/></g><g fill="#2ec4a0"><path d="M156 150l1.6 4 4 1-4 1.6-1.6 4-1.6-4-4-1.6 4-1z"/></g>
+    </svg>
+    <div class="figs" id="figs"></div>
+   </div>
+  </div>
+  <nav aria-label="Bo'limlar">
+   <a href="#taqvim">Taqvim</a><a href="#tadbir-qoshish">Tadbir qo'shish</a><a href="#oquvchilar">O'quvchilar</a><a href="#izlovchi" id="navf">Izlovchi</a><a href="#bitiruvchilar">Bitiruvchilar</a><a href="#portfolio">Portfolio</a>
+  </nav>
+ </div>
+</header>
+<div class="mode" id="mode">Namuna rejimi: ma'lumotlar bazasiga ulanib bo'lmadi, o'zgarishlar faqat shu oynada saqlanadi.</div>
+
+<main>
+<section id="v-taqvim" class="band"><div class="wrap">
+ <div class="ysec">
+  <div class="calhead" style="margin-bottom:8px"><h2 class="secttl" style="margin:0">Yo'nalishlar bo'yicha taqvimlar</h2>
+   <div class="ctl"><button id="yprev" aria-label="Oldingi yo'nalish">‹</button><button id="ynext" aria-label="Keyingi yo'nalish">›</button></div></div>
+  <nav class="ytabs" id="ytabs" aria-label="Yo'nalishlar"></nav>
+  <div class="yslides scroll" id="yslides"></div>
+ </div>
+ <div class="calhead">
+  <h2 id="mtitle">Taqvim</h2>
+  <div class="ctl"><button id="prev" aria-label="Oldingi oy">‹</button><button id="today">Bugun</button><button id="next" aria-label="Keyingi oy">›</button></div>
+ </div>
+ <div class="grid" id="grid"></div>
+ <div class="agenda" id="agenda"></div>
+ <div class="below">
+  <div class="box">
+   <h3>Tadbir turlari</h3>
+   <div class="legend" id="legend"></div>
+   <p class="note">Har bir yorliqda avval tadbir turi yoziladi. Ustiga olib borsangiz yoki bossangiz, yutuqlar va ro'yxatdan o'tish havolasi chiqadi.</p>
+  </div>
+  <div class="box">
+   <h3>Kuzatuv: muddatlar va natijalar</h3>
+   <ul class="watch" id="watch"></ul>
+  </div>
+ </div>
+</div></section>
+
+<section id="v-yonalish" class="band" hidden><div class="wrap">
+ <div class="calhead"><h2 id="ytitle">Yo'nalish</h2><a class="btn" href="#taqvim">‹ Umumiy taqvim</a></div>
+ <nav class="ytabs" id="ytabs2" aria-label="Yo'nalishlar"></nav>
+ <p class="note" id="ydesc" style="max-width:75ch;margin:4px 0 12px"></p>
+ <div class="filters wide"><div class="ctl" role="group" aria-label="Vaqt" id="ywhen"><button data-yw="up" aria-pressed="true">Kelgusi</button><button data-yw="past" aria-pressed="false">O'tganlar</button><button data-yw="all" aria-pressed="false">Hammasi</button></div><select id="ysub" aria-label="Ijodiy yo'nalish turi"></select><input id="yq" placeholder="Qidirish: nomi, joyi, kimlar uchun" aria-label="Tanlov qidirish"></div>
+ <div class="ylist" id="ylist"></div>
+ <p class="note" id="ynote"></p>
+</div></section>
+
+<section id="v-tadbir-qoshish" class="band" hidden><div class="wrap two">
+ <form class="form" id="aform">
+  <h2>Tadbir havolasini yuklang</h2>
+  <label>Tadbir havolasi<input id="aurl" type="url" required placeholder="https://..." inputmode="url"></label>
+  <label>Sahifa matni (tavsiya etiladi)<textarea id="atext" rows="8" placeholder="Tadbir sahifasidagi matnni shu yerga nusxalang: shartlar, sanalar, sovrinlar, ro'yxatdan o'tish tartibi."></textarea></label>
+  <p class="note">Claude sahifani o'zi ocha olmaydi, shuning uchun matnni nusxalab qo'yish postni aniq qiladi. Faqat havola berilsa, ma'lumotlarni albatta tekshiring.</p>
+  <button class="pri" id="abtn" type="submit">O'rganib, post tayyorlash</button>
+  <div class="msg" id="amsg" role="status"></div>
+ </form>
+ <form class="form card" id="eform">
+  <h3>Post va tadbir ma'lumotlari</h3>
+  <label>Nomi<input id="etitle" required></label>
+  <div class="f2">
+   <label>Turi<select id="etype"></select></label>
+   <label>Yo'nalish<select id="ecat"></select></label>
+   <label id="esubL">Ijodiy turi<select id="esub"></select></label>
+   <label>Ro'yxatdan o'tish muddati<input id="edl" type="date"></label>
+   <label>Boshlanish<input id="estart" type="date" required></label>
+   <label>Tugash<input id="eend" type="date"></label>
+  </div>
+  <label>Ro'yxatdan o'tish havolasi<input id="ereg" type="url" placeholder="https://..."></label>
+  <label>Sovrin / mukofot<input id="eprize"></label>
+  <label>Post matni<textarea id="epost" rows="10"></textarea></label>
+  <p class="note">Saqlashda post oxiriga asosiy manba va sana avtomatik qo'shiladi.</p>
+  <label class="cb"><input type="checkbox" id="eauto" checked> Qiziqishi mos o'quvchilarni avtomatik ro'yxatga olish</label>
+  <button class="pri" type="submit">Saqlash va e'lon qilish</button>
+  <div class="msg" id="emsg" role="status"></div>
+ </form>
+</div></section>
+
+<section id="v-oquvchilar" class="band" hidden><div class="wrap two">
+ <div>
+  <h2 class="secttl">O'quvchilar</h2>
+  <div class="slist" id="slist"></div>
+ </div>
+ <form class="form card" id="sform">
+  <h3>Yangi o'quvchi</h3>
+  <label>Ism familiya<input id="sname" required autocomplete="off"></label>
+  <label>Guruh / sinf<input id="sgroup" placeholder="11-A"></label>
+  <div><b style="font-size:14px">Qiziqishlari (avtomatik ro'yxat uchun)</b><div class="ints" id="sints" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div></div>
+  <button class="pri" type="submit">Qo'shish</button>
+  <div class="msg" id="smsg" role="status"></div>
+ </form>
+</div></section>
+
+<section id="v-izlovchi" class="band" hidden><div class="wrap fz">
+ <div>
+  <div class="calhead"><h2 class="secttl" style="margin:0">Agent topgan tadbirlar</h2>
+   <div class="ctl" role="group" aria-label="Saralash"><button data-ff="new" aria-pressed="true">Yangi</button><button data-ff="approved" aria-pressed="false">Qo'shilgan</button><button data-ff="rejected" aria-pressed="false">Rad etilgan</button></div></div>
+  <p class="note" id="scanInfo"></p>
+  <div class="flist" id="flist"></div>
+ </div>
+ <div class="form">
+  <div class="card form">
+   <h3>Kuzatiladigan saytlar</h3>
+   <div id="sites" class="sites"></div>
+   <form class="form" id="siteForm">
+    <label>Sayt manzili<input id="siteUrl" type="url" required placeholder="https://..."></label>
+    <label>Nomi<input id="siteName" placeholder="masalan, Yoshlar agentligi"></label>
+    <label>Yo'nalish<select id="siteCat"></select></label>
+    <label>Qaysi agent kuzatadi<select id="siteAgent"><option value="">Tadbir izlovchi</option><option value="opps">Imkoniyat izlovchi (universitetlar)</option></select></label>
+    <button class="pri" type="submit">Saytni qo'shish</button>
+    <div class="msg" id="siteMsg" role="status"></div>
+   </form>
+  </div>
+  <p class="note">Izlovchi agent har kuni soat 06:47 va 17:47 da (Toshkent vaqti) har bir saytni ko'rib chiqadi va besh yo'nalish bo'yicha internetdan qo'shimcha qidiradi: ilmiy fan olimpiadalari, sport, dasturlash va robototexnika, ijodiy tanlovlar, volontyorlik. Sanasi aniq tanlovlarni to'g'ridan-to'g'ri taqvimga qo'shadi, ko'rib chiqqan yangi manbalarini esa shu ro'yxatga yozib, keyin doimiy kuzatadi. U o'quvchilar va yoshlar uchun mos tadbirlarni ajratib, shu ro'yxatga yozadi va avval topilganlarini takrorlamaydi. Imkoniyat izlovchi agent esa soat 07:23 va 18:23 da universitetlar, imtiyozli imtihonlar va suhbatlarni qidirib, Bitiruvchilar bo'limidagi "Kirish imkoniyatlari"ga yozadi. Yangi sayt qo'shilganda unga tarmoq ruxsati ham kerak bo'ladi: agent bunday saytni "Ruxsat kerak" deb belgilaydi.</p>
+ </div>
+</div></section>
+
+<section id="v-bitiruvchilar" hidden>
+ <div class="band gradhero"><div class="wrap">
+  <h2 class="secttl" style="margin:0 0 6px">Bitiruvchilar uchun: qayerda o'qiyman?</h2>
+  <p style="margin:0 0 14px;max-width:70ch;font-weight:600">11-sinf, akademik litsey, kollej va texnikum bitiruvchilari uchun bir joyda: yangiliklar, qabul sanalari, universitetlar, qo'shma dasturlar, imtiyozlar, bandlik, xorijiy top-100 va tayyorgarlik.</p>
+  <div class="gnav scroll" id="gnav">
+   <button data-go="g-news">Yangiliklar</button><button data-go="g-adm">Qabul taqvimi</button><button data-go="g-uni">O'zbekiston OTMlari</button><button data-go="g-cat">OTMlar katalogi</button><button data-go="g-opps">Kirish imkoniyatlari</button><button data-go="g-joint">Qo'shma dasturlar</button><button data-go="g-perks">Imtiyozlar</button><button data-go="g-emp">Bandlik va karyera</button><button data-go="g-top">Xorijiy top-100</button><button data-go="g-rules">Qabul shartlari</button><button data-go="g-prep">Tayyorgarlik</button>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap gstack">
+
+  <div class="gsec" id="g-news">
+   <div class="ghd"><h3>Bitiruvchilar uchun yangiliklar</h3><span class="note">Izlovchi agent qabul, sertifikat va grant yangiliklarini shu yerga qo'shadi.</span></div>
+   <div class="newsgrid" id="gnewsList"></div>
+  </div>
+
+  <div class="gsec" id="g-adm">
+   <div class="ghd"><h3>Qabul taqvimi: sanalarni oldindan belgilang</h3><span class="note">Har bir sana bosh sahifadagi taqvimda ham "Qabul" stikeri bo'lib chiqadi.</span></div>
+   <div class="admwrap">
+    <ol class="tl" id="admList"></ol>
+    <form class="card form" id="admForm">
+     <h4 style="font-size:19px">Sana qo'shish yoki tahrirlash</h4>
+     <label>Nomi<input id="admTitle" required placeholder="masalan, IELTS imtihoni"></label>
+     <div class="f2"><label>Boshlanish<input id="admStart" type="date" required></label><label>Tugash<input id="admEnd" type="date"></label></div>
+     <div class="f2"><label>Yo'nalish<select id="admScope"><option value="uz">O'zbekiston</option><option value="xorij">Xorij</option><option value="shaxsiy">Shaxsiy reja</option></select></label>
+     <label class="cb" style="align-self:end"><input type="checkbox" id="admConf"> Rasman tasdiqlangan</label></div>
+     <label>Izoh<input id="admNote"></label>
+     <label>Manba havolasi<input id="admSrc" type="url" placeholder="https://..."></label>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" type="submit">Saqlash</button><button type="button" id="admReset">Tozalash</button></div>
+     <div class="msg" id="admMsg" role="status"></div>
+    </form>
+   </div>
+  </div>
+
+  <div class="gsec" id="g-uni">
+   <div class="ghd"><h3>O'zbekistondagi universitetlar</h3>
+    <div class="filters"><input id="uniQ" placeholder="Qidirish" aria-label="Universitet qidirish"><select id="uniCity" aria-label="Shahar"></select><select id="uniType" aria-label="Turi"></select></div></div>
+   <div class="unigrid" id="uniList"></div>
+   <p class="note">Bandlik va maosh maydonlari universitet rasmiy hisobotidan to'ldiriladi. Kartadagi "Tahrirlash" tugmasi bilan kiriting.</p>
+  </div>
+
+  <div class="gsec" id="g-cat">
+   <div class="ghd"><h3>OTMlar katalogi: rasmiy havolalar</h3>
+    <div class="filters"><input id="otmQ" placeholder="Universitet nomi yoki sayt" aria-label="OTM qidirish"><span class="note" id="otmCount"></span><button id="otmNewB" class="pri" hidden></button><button id="otmCsv">Excel (CSV) katalog</button></div></div>
+   <div class="otstat">
+    <div><b>215</b>jami OTM</div><div><b>97</b>nodavlat OTM</div><div><b>98</b>Toshkent shahrida</div><div><b>19</b>Toshkent viloyatida</div><div><b>14</b>Samarqand viloyatida</div>
+   </div>
+   <p class="note" style="margin-top:4px">Milliy statistika qo'mitasi, 2025/2026-o'quv yili boshi holatiga.</p>
+   <div class="otf" id="otmF"></div>
+   <p class="note" id="otmAg" style="margin:6px 0 10px"></p>
+   <div class="otlist" id="otmList"></div>
+   <div class="msg" id="otmMsg" role="status"></div>
+   <div class="otinfo">
+    <div><h4>Qo'shma ta'lim dasturlari shakllari</h4><ul><li><b>2+2</b>: ikki yil O'zbekistonda, ikki yil xorijda</li><li><b>3+1</b>: uch yil O'zbekistonda, bir yil xorijda</li><li><b>1+1</b>: magistraturada bir yil O'zbekistonda, bir yil xorijda</li><li><b>Double Degree</b>: ikki universitet diplomi</li><li><b>Joint Degree</b>: hamkorlikda beriladigan bitta qo'shma diplom</li></ul><p class="note">"Qo'shma dasturlarni tekshirish uchun" ro'yxati tasdiqlangan dasturlar katalogi emas: har OTMda davlat, hamkor, yo'nalish, qabul yili va diplom turini alohida tekshiring. Filial mustaqil universitet emas, u bosh universitet tarkibida ishlaydi.</p></div>
+    <div><h4>Kasbga yo'naltirishda foydalanish tartibi (9–11-sinf)</h4><ol><li>O'quvchining qiziqishi va qobiliyatini aniqlash (Portfolio → Kasbiy yo'nalish).</li><li>Tanlangan kasbga mos universitetlarni saralash.</li><li>Davlat, nodavlat va xorijiy universitetlarni taqqoslash.</li><li>Ta'lim yo'nalishi, kontrakt, grant va kirish talablarini o'rganish.</li><li>Universitet litsenziyasi va diplom maqomini tekshirish.</li><li>O'quvchining individual kirish rejasini tuzish.</li></ol></div>
+   </div>
+   <h4>Barcha OTMlar bo'yicha rasmiy manbalar</h4>
+   <div class="otsrc" id="otmSrc"></div>
+   <p class="note">Havolalar universitetlarning rasmiy saytlari sifatida berilgan, lekin har birining 2026-yil uchun faol litsenziyasi va qabul holati birma-bir tasdiqlanmagan. Hujjat topshirishdan oldin rasmiy reyestr (stat.edu.uz, lex.uz) orqali tekshiring. Nodavlat OTM saytining mavjudligi uning barcha yo'nalishlar uchun litsenziyasi borligini anglatmaydi.</p>
+  </div>
+
+  <div class="gsec" id="g-opps">
+   <div class="ghd"><h3>Kirish imkoniyatlari: imtiyozli imtihon va suhbatlar</h3><span class="note" id="oppInfo"></span></div>
+   <p class="note" style="margin:-6px 0 12px;max-width:80ch">Imkoniyat izlovchi agent O'zbekiston va xorij universitetlarining o'z imtihonlari, suhbatlari, olimpiada imtiyozlari va grantlarini topadi. Har bir kartada talablar, taklif va izohda asosiy manba havolasi bor. Yangi topilmalar tekshirilgach "Tasdiqlangan" bo'ladi.</p>
+   <div class="filters wide"><select id="oCountry" aria-label="Davlat"></select><select id="oKind" aria-label="Imkoniyat turi"></select><select id="oUni" aria-label="Universitet"></select><input id="oQ" placeholder="Qidirish: yo'nalish, talab, taklif" aria-label="Imkoniyat qidirish"><label class="cb" style="flex:none"><input type="checkbox" id="oOpen" checked> Muddati o'tmaganlar</label></div>
+   <div class="ctl" role="group" aria-label="Holat" style="margin-bottom:12px"><button data-of="approved" aria-pressed="true">Tasdiqlangan</button><button data-of="new" aria-pressed="false">Yangi topilgan</button><button data-of="rejected" aria-pressed="false">Rad etilgan</button></div>
+   <div class="oppgrid" id="oppList"></div>
+  </div>
+
+  <div class="gsec" id="g-joint">
+   <div class="ghd"><h3>Qo'shma ta'lim dasturlari</h3><span class="note" id="jointCount"></span></div>
+   <div class="filters wide"><select id="jCountry" aria-label="Davlat"></select><select id="jUni" aria-label="O'zbekiston universiteti"></select><select id="jPartner" aria-label="Hamkor universitet"></select><select id="jDir" aria-label="Yo'nalish"></select><select id="jDeg" aria-label="Bosqich"><option value="">Barcha bosqichlar</option><option>Bakalavr</option><option>Magistr</option></select><input id="jQ" placeholder="Yo'nalish yoki universitet nomi" aria-label="Qidirish"><button type="button" id="jClear">Filtrlarni tozalash</button></div>
+   <div class="scroll"><table class="gt stack" id="jointTbl"><thead><tr><th>Yo'nalish</th><th>O'zbekiston OTM</th><th>Hamkor universitet</th><th>Davlat</th><th>Bosqich</th><th>Model</th><th>Til</th><th>Kvota</th><th>To'lov</th><th>Manba</th></tr></thead><tbody></tbody></table></div>
+   <details class="card" style="margin-top:12px"><summary><b>Yangi qo'shma dastur qo'shish</b></summary>
+    <form class="form" id="jointForm" style="margin-top:12px">
+     <div class="f2"><label>Yo'nalish<input id="jfDir" required></label><label>O'zbekiston OTM<input id="jfUni" required></label><label>Hamkor universitet<input id="jfPartner" required></label><label>Davlat<input id="jfCountry" required></label>
+     <label>Bosqich<select id="jfDeg"><option>Bakalavr</option><option>Magistr</option></select></label><label>Model<input id="jfModel" placeholder="2+2"></label><label>Til<input id="jfLang"></label><label>Kvota<input id="jfQuota" inputmode="numeric"></label><label>To'lov<input id="jfFee"></label><label>Manba<input id="jfSrc" type="url" placeholder="https://..."></label></div>
+     <button class="pri" type="submit">Qo'shish</button><div class="msg" id="jfMsg" role="status"></div>
+    </form></details>
+  </div>
+
+  <div class="gsec" id="g-perks">
+   <div class="ghd"><h3>Imtiyozlar va imkoniyatlar</h3><span class="note">Qoidalar har yili qabul qarorida yangilanadi: ariza berishdan oldin uzbmb.uz va my.uzbmb.uz e'lonlarini tekshiring.</span></div>
+   <div class="perks" id="perks"></div>
+  </div>
+
+  <div class="gsec" id="g-emp">
+   <div class="ghd"><h3>Bandlik va karyera: bitiruvchilar qayerga ishga joylashadi</h3></div>
+   <div class="empgrid">
+    <div class="card"><h4>Mamlakat bo'yicha, 2025-yil bitiruvchilari</h4>
+     <div class="bignums"><div><b>75%</b>ishga joylashgan</div><div><b>5,1 mln</b>so'm o'rtacha oylik</div><div><b>~2 oy</b>ish topish vaqti</div></div>
+     <p class="note">Ta'lim sifatini nazorat qilish agentligining dastlabki "Bitiruvchilar sifati indeksi". <a href="https://kun.uz/en/news/2026/06/17/uzbek-university-graduates-earn-average-salary-of-uzs-51-million-employment-rate-reaches-75-in-2025-85f6fb" target="_blank" rel="noopener">Manba: kun.uz, 2026-yil 17-iyun</a></p>
+    </div>
+    <div class="card"><h4>Barqaror bandlik ulushi, 2025-yil iyul – 2026-yil iyun</h4>
+     <div class="bars" id="empBars"></div>
+     <p class="note">Doimiy ishda bo'lganlar ulushi; 75% ko'rsatkichdan boshqa o'lchov. <a href="https://daryo.uz/en/2026/08/26/uzbekistans-graduates-earn-415-monthly-and-take-3-months-to-find-jobs/" target="_blank" rel="noopener">Manba: daryo.uz, 2026-yil 26-avgust</a></p>
+    </div>
+   </div>
+   <h4 style="margin:18px 0 8px;font-size:19px">Universitetlar kesimida: minimal va maksimal karyera natijalari</h4>
+   <div class="scroll"><table class="gt stack" id="empTbl"><thead><tr><th>Universitet</th><th>Bandlik</th><th>Minimal oylik</th><th>Maksimal oylik</th><th>Eng yuqori karyera natijasi</th><th>Manba</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="gsec" id="g-top">
+   <div class="ghd"><h3>Xorijiy top-100 universitetlar (QS 2027)</h3>
+    <div class="filters"><input id="topQ" placeholder="Universitet nomi" aria-label="Top universitet qidirish"><select id="topC" aria-label="Davlat"></select></div></div>
+   <div class="scroll"><table class="gt" id="topTbl"><thead><tr><th class="num">O'rin</th><th>Universitet</th><th>Davlat</th><th>Asosiy muddat</th><th>Til talabi</th></tr></thead><tbody></tbody></table></div>
+   <p class="note">QS World University Rankings 2027, 2026-yil iyunda e'lon qilingan. Durrang o'rinlar tufayli ro'yxatda 102 ta universitet bor. <a href="https://planetgis.cn/en/learn/qs-world-rankings-2027" target="_blank" rel="noopener">Jadval manbasi</a> · <a href="https://www.qs.com/insights/qs-world-university-rankings" target="_blank" rel="noopener">QS natijalari</a>. Muddat va til talablari davlat bo'yicha umumiy ma'lumot: har bir universitetning rasmiy sahifasidan tekshiring.</p>
+  </div>
+
+  <div class="gsec" id="g-rules">
+   <div class="ghd"><h3>Davlatlar bo'yicha qabul shartlari va muddatlari</h3><span class="note">Bakalavriat uchun, 2027-yil kuzgi qabulga mo'ljallangan umumiy ma'lumot.</span></div>
+   <div class="rules" id="rules"></div>
+  </div>
+
+  <div class="gsec" id="g-prep">
+   <div class="ghd"><h3>Tayyorgarlik: hujjatlardan o'qish uslublarigacha</h3><span class="note">Belgilagan bandlaringiz shu brauzerda saqlanadi.</span></div>
+   <div class="prep" id="prep"></div>
+  </div>
+ </div></div>
+</section>
+
+<section id="v-portfolio" class="band" hidden><div class="wrap pf">
+ <div class="form">
+  <h2 class="secttl" style="margin:0">Portfolio</h2>
+  <label>O'quvchi<select id="pstu"></select></label>
+  <label>PDF tili<select id="plang">
+   <option value="en">English</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="uz">O'zbekcha</option>
+  </select></label>
+  <button class="pri" id="pdfbtn">PDF yuklab olish</button>
+  <div class="msg" id="pmsg" role="status"></div>
+  <p class="note">Natijalar tadbir oynasida belgilanganda portfolioga o'zi tushadi. Tadbir nomlari va mukofotlar tanlangan tilga Claude yordamida tarjima qilinadi.</p>
+ </div>
+ <div class="sheet" id="sheet"></div>
+</div>
+<div class="wrap tv" id="tavsiya">
+ <h2 class="secttl">Tavsiyalar: tanlovlar universitetga kirishda qanday yordam beradi</h2>
+ <p class="tvlead">Yutuq universitetga o'z-o'zidan kiritmaydi. Uni to'g'ri hujjatlashtirib, arizada ko'rsatsangiz, imtiyozli qabul, grant yoki stipendiyaga asos bo'ladi. Quyida har yo'nalish bo'yicha amalda ishlaydigan yo'llar va ularning rasmiy manbalari.</p>
+ <div class="kbox">
+  <h3>Kasbiy yo'nalish: qaysi kasblarga eng mos</h3>
+  <p class="note" style="margin-top:0">Hisob tanlovlardagi faollik (ishtirok, sovrin, g'oliblik), fanlar bo'yicha bilim darajasi va qiziqishlarga asoslanadi. Kasb ustiga bosing: alohida sahifada sababi, yo'l xaritasi, daromad va talab ko'rsatiladi.</p>
+  <div class="kchart" id="kchart"></div>
+  <details class="kkd"><summary>Fanlar bo'yicha bilim darajasini kiritish (0–5)</summary><div class="kknow" id="kknow"></div></details>
+ </div>
+ <div class="tvme" id="tvme"></div>
+ <div class="tvgrid" id="tvgrid"></div>
+ <p class="note">Imtiyoz va grant shartlari har yili yangilanadi: ariza topshirishdan oldin har bir manba sahifasidagi joriy talablarni tekshiring.</p>
+</div></section>
+<section id="v-kasb" class="band" hidden><div class="wrap">
+ <a href="#portfolio" class="kback">‹ Portfolio</a>
+ <h2 class="secttl" id="ktitle"></h2>
+ <nav class="ktabs" id="ktabs"></nav>
+ <div class="kgrid">
+  <section class="kcard"><h3>Nega shu darajada</h3><div id="kwhy"></div></section>
+  <section class="kcard"><h3>Yo'l xaritasi</h3><div id="kmap"></div></section>
+  <section class="kcard kwide"><h3>Daromad: yuqoridan pastga</h3><div id="ksal"></div></section>
+  <section class="kcard kwide"><h3>Kelajakdagi talab va xalqaro talablar</h3><div id="kdem"></div></section>
+  <section class="kcard kwide"><h3>Dunyo kasblarida talab qilinadigan ko'nikmalar</h3><div id="kglob"></div></section>
+ </div>
+</div></section>
+</main>
+
+<div id="pop" role="tooltip"></div>
+<dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
+<div id="pdfSheet"></div>
+
+<script>
+{
+const TYPES={olympiad:['Olimpiada','#2b50d8'],hackathon:['Hakaton','#7b2fe0'],contest:['Tanlov','#d9480f'],conference:['Konferensiya','#0b8a7a'],grant:['Grant','#a35f00'],sport:['Sport','#d6244a'],volunteer:['Volontyorlik','#2b8a3e'],qabul:['Qabul','#0a6c8f']};
+const ic=t=>`<svg class="ic" aria-hidden="true"><use href="#i-${TYPES[t]?t:'contest'}"/></svg>`;
+const CATS={fan:{n:'Ilmiy fan olimpiadalari',c:'#2b50d8',t:'olympiad',d:"Matematika, fizika, kimyo, biologiya, informatika, astronomiya, geografiya va tillar bo'yicha maktab, respublika va xalqaro olimpiadalar."},
+ sport:{n:'Sport musobaqalari',c:'#d6244a',t:'sport',d:"Maktab o'quvchilari va yoshlar uchun sport musobaqalari, spartakiadalar va xalqaro maktab o'yinlari."},
+ it:{n:'Dasturlash va robototexnika',c:'#7b2fe0',t:'hackathon',d:"Dasturlash olimpiadalari va kontestlar, hakatonlar, robototexnika musobaqalari (WRO, FIRST LEGO League va boshqalar)."},
+ ijod:{n:'Ijodiy tanlovlar',c:'#d9480f',t:'contest',d:"Teatr, rasm, musiqa asboblari, she'r va hikoya yozish bo'yicha tanlovlar va festivallar."},
+ volontyor:{n:'Volontyorlik loyihalari',c:'#2b8a3e',t:'volunteer',d:"Yoshlar qatnasha oladigan ko'ngillilik dasturlari, ijtimoiy loyihalar va tashabbuslar."}};
+const CATK=Object.keys(CATS),SUBS=['Teatr','Rasm','Musiqa','She\'r','Hikoya'];
+const CATMAP={olympiad:'fan',sport:'sport',hackathon:'it',contest:'ijod',volunteer:'volontyor'};
+const catOf=e=>CATS[e.cat]?e.cat:(CATMAP[e.type]||'');
+const ttag=t=>`<span class="tag tt" style="--t:${tcol(t)}">${ic(t)}${esc(tname(t))}</span>`;
+const STAT={registered:"Ro'yxatdan o'tgan",participated:'Ishtirokchi',prize:'Sovrindor',winner:"G'olib"};
+const L={
+ uz:{t:'Portfolio',g:'Guruh',a:'Yutuqlar',p:'Ishtiroklar',w:'Sovrinli o\'rinlar',src:'Manba',gen:'Yaratilgan sana',ty:TYPES,st:STAT,loc:'uz-Latn'},
+ en:{t:'Achievement Portfolio',g:'Group',a:'Achievements',p:'Participations',w:'Awards',src:'Source',gen:'Generated on',ty:{olympiad:'Olympiad',hackathon:'Hackathon',contest:'Competition',conference:'Conference',grant:'Grant',sport:'Sports',volunteer:'Volunteering'},st:{registered:'Registered',participated:'Participant',prize:'Prize winner',winner:'Winner'},loc:'en-GB'},
+ ru:{t:'Портфолио достижений',g:'Группа',a:'Достижения',p:'Участий',w:'Призовых мест',src:'Источник',gen:'Сформировано',ty:{olympiad:'Олимпиада',hackathon:'Хакатон',contest:'Конкурс',conference:'Конференция',grant:'Грант',sport:'Спорт',volunteer:'Волонтёрство'},st:{registered:'Зарегистрирован',participated:'Участник',prize:'Призёр',winner:'Победитель'},loc:'ru-RU'},
+ de:{t:'Leistungsportfolio',g:'Gruppe',a:'Erfolge',p:'Teilnahmen',w:'Auszeichnungen',src:'Quelle',gen:'Erstellt am',ty:{olympiad:'Olympiade',hackathon:'Hackathon',contest:'Wettbewerb',conference:'Konferenz',grant:'Stipendium',sport:'Sport',volunteer:'Ehrenamt'},st:{registered:'Angemeldet',participated:'Teilnehmer',prize:'Preisträger',winner:'Sieger'},loc:'de-DE'},
+ ko:{t:'성과 포트폴리오',g:'그룹',a:'성과',p:'참가',w:'수상',src:'출처',gen:'생성일',ty:{olympiad:'올림피아드',hackathon:'해커톤',contest:'공모전',conference:'학술대회',grant:'지원 프로그램',sport:'스포츠',volunteer:'봉사활동'},st:{registered:'등록',participated:'참가',prize:'입상',winner:'우승'},loc:'ko-KR'},
+ ar:{t:'ملف الإنجازات',g:'المجموعة',a:'الإنجازات',p:'المشاركات',w:'الجوائز',src:'المصدر',gen:'تاريخ الإنشاء',ty:{olympiad:'أولمبياد',hackathon:'هاكاثون',contest:'مسابقة',conference:'مؤتمر',grant:'منحة',sport:'رياضة',volunteer:'تطوع'},st:{registered:'مسجّل',participated:'مشارك',prize:'فائز بجائزة',winner:'الفائز'},loc:'ar'}
+};
+L.uz.ty=Object.fromEntries(Object.entries(TYPES).map(([k,v])=>[k,v[0]]));
+const SAMPLE={
+ events:[
+  {id:'s1',title:"Respublika matematika olimpiadasi",type:'olympiad',start:'2026-12-05',end:'2026-12-06',deadline:'2026-11-28',regUrl:'https://example.uz/olimpiada',source:'https://example.uz/olimpiada',prize:'Diplom va grant',post:"Respublika matematika olimpiadasi 9–11-sinf o'quvchilari uchun.\n\nAsosiy manba: https://example.uz/olimpiada\nSana: 2026-12-05"},
+  {id:'s2',title:"AI for Good hakatoni",type:'hackathon',start:'2026-12-12',end:'2026-12-13',deadline:'2026-12-10',regUrl:'https://example.uz/hackathon',source:'https://example.uz/hackathon',prize:'10 mln so\'m',post:"48 soatlik sun'iy intellekt hakatoni.\n\nAsosiy manba: https://example.uz/hackathon\nSana: 2026-12-12"},
+  {id:'s3',title:"Yosh olimlar konferensiyasi",type:'conference',start:'2026-12-18',end:'',deadline:'2026-12-14',regUrl:'https://example.uz/konf',source:'https://example.uz/konf',prize:'Sertifikat',post:"Ilmiy maqolalar taqdimoti.\n\nAsosiy manba: https://example.uz/konf\nSana: 2026-12-18"},
+  {id:'s4',title:"Ingliz tilida esse tanlovi",type:'contest',start:'2026-12-21',end:'2026-12-22',deadline:'2026-12-16',regUrl:'https://example.uz/esse',source:'https://example.uz/esse',prize:'IELTS vaucheri',post:"Esse tanlovi.\n\nAsosiy manba: https://example.uz/esse\nSana: 2026-12-21"},
+  {id:'s5',title:"Qishki stol tennisi chempionati",type:'sport',start:'2026-12-26',end:'',deadline:'2026-12-23',regUrl:'https://example.uz/tennis',source:'https://example.uz/tennis',prize:'Kubok',post:"Chempionat.\n\nAsosiy manba: https://example.uz/tennis\nSana: 2026-12-26"},
+  {id:'s6',title:"Xalqaro almashinuv granti",type:'grant',start:'2026-12-30',end:'',deadline:'2026-12-30',regUrl:'https://example.uz/grant',source:'https://example.uz/grant',prize:"To'liq grant",post:"Grant dasturi.\n\nAsosiy manba: https://example.uz/grant\nSana: 2026-12-30"},
+  {id:'s7',title:"Robototexnika tanlovi",type:'contest',start:'2026-11-14',end:'',deadline:'2026-11-07',regUrl:'https://example.uz/robot',source:'https://example.uz/robot',prize:'Diplom',post:"Robototexnika.\n\nAsosiy manba: https://example.uz/robot\nSana: 2026-11-14"},
+  {id:'s8',title:"\"Toza hudud\" ekologik aksiyasi",type:'volunteer',start:'2026-11-21',end:'',deadline:'2026-11-19',regUrl:'https://example.uz/eko',source:'https://example.uz/eko',prize:'Sertifikat',post:"Aksiya.\n\nAsosiy manba: https://example.uz/eko\nSana: 2026-11-21"}
+ ],
+ students:[
+  {id:'u1',name:'Aziza Karimova',group:'11-A',ints:['olympiad','contest','conference'],know:{mat:5,fiz:4,kim:3,bio:3,inf:4,ing:4,adab:3,tarix:3,sanat:2,jt:3}},
+  {id:'u2',name:'Javohir Rasulov',group:'11-B',ints:['hackathon','olympiad'],know:{mat:4,fiz:3,inf:5,ing:4,adab:2,tarix:2,sanat:1,jt:3}},
+  {id:'u3',name:'Madina Yusupova',group:'10-A',ints:['contest','volunteer','grant'],know:{mat:2,ing:5,adab:5,tarix:4,sanat:4,bio:3,jt:2}},
+  {id:'u4',name:'Sardor Aliyev',group:'10-B',ints:['sport','volunteer']},
+  {id:'u5',name:'Nilufar Tosheva',group:'11-A',ints:['conference','grant','hackathon']}
+ ],
+ regs:[
+  {id:'s1_u1',eventId:'s1',studentId:'u1',status:'winner',award:'1-o\'rin'},
+  {id:'s1_u2',eventId:'s1',studentId:'u2',status:'prize',award:'3-o\'rin'},
+  {id:'s7_u1',eventId:'s7',studentId:'u1',status:'prize',award:'2-o\'rin'},
+  {id:'s7_u3',eventId:'s7',studentId:'u3',status:'participated',award:'Sertifikat'},
+  {id:'s8_u3',eventId:'s8',studentId:'u3',status:'participated',award:'Sertifikat'},
+  {id:'s8_u4',eventId:'s8',studentId:'u4',status:'participated',award:'Sertifikat'},
+  {id:'s2_u2',eventId:'s2',studentId:'u2',status:'registered',award:''},
+  {id:'s2_u5',eventId:'s2',studentId:'u5',status:'registered',award:''},
+  {id:'s3_u1',eventId:'s3',studentId:'u1',status:'registered',award:''},
+  {id:'s3_u5',eventId:'s3',studentId:'u5',status:'registered',award:''}
+ ]
+};
+const S={events:[],students:[],regs:[],sites:[],finds:[],meta:[]};
+SAMPLE.sites=[{id:'w1',url:'https://opportunitydesk.org/',name:'Opportunity Desk',status:'ok'},{id:'w2',url:'https://devpost.com/hackathons',name:'Devpost hakatonlari',status:'ok'}];
+SAMPLE.finds=[];SAMPLE.meta=[];
+S.unis=[];S.adm=[];S.joint=[];S.gnews=[];S.opps=[];S.otm=[];
+let db=null,local=false,loaded=false,view=new Date();view.setDate(1);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{if(!s||typeof s!=='string')return null;const[a,b,c]=s.split('-').map(Number);const d=new Date(a,(b||1)-1,c||1);return isNaN(d)?null:d};
+const TODAY=ymd(new Date());
+const MON=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+const fmtU=s=>{const d=parse(s);return d&&!isNaN(d)?d.getDate()+'-'+MON[d.getMonth()].toLowerCase():(s?String(s):'')};
+const tcol=t=>(TYPES[t]||TYPES.contest)[1],tname=t=>(TYPES[t]||TYPES.contest)[0];
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const admEv=()=>S.adm.map(a=>({id:'a:'+a.id,title:a.title,type:'qabul',start:a.start,end:a.end||'',deadline:'',adm:a})).concat(S.opps.filter(o=>o.status==='approved'&&(o.deadline||o.examDate)).map(o=>{const d=o.deadline||o.examDate;return{id:'o:'+o.id,title:o.title,type:'qabul',start:d,end:'',deadline:'',adm:{title:o.title,start:d,end:'',conf:true,note:[o.uni,o.kind,o.offer].filter(Boolean).join(' · '),src:o.url}}}));
+const ev=id=>/^[ao]:/.test(String(id))?admEv().find(e=>e.id===id):S.events.find(e=>e.id===id),stu=id=>S.students.find(s=>s.id===id);
+const regsOf=eid=>S.regs.filter(r=>r.eventId===eid);
+const msg=(el,t,err)=>{el.textContent=t;el.className='msg'+(err?' err':'')};
+
+/* ---------- data ---------- */
+async function put(col,obj){
+ const i=S[col].findIndex(x=>x.id===obj.id);
+ if(local){if(i<0)S[col].push(obj);else S[col][i]=obj;render();return}
+ const prev=i<0?null:S[col][i];
+ if(i<0)S[col].push(obj);else S[col][i]=obj;render();
+ const {id,...data}=obj;
+ try{await db.doc(col+'/'+id).set(data)}catch(e){const j=S[col].findIndex(x=>x.id===obj.id);if(prev)S[col][j]=prev;else if(j>=0)S[col].splice(j,1);render();toast("Saqlab bo'lmadi: o'zgarish bekor qilindi. Qayta urinib ko'ring.");throw e}
+}
+function toast(t){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=t;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),4000)}
+async function del(col,id){
+ if(local){S[col]=S[col].filter(x=>x.id!==id);render();return}
+ await db.doc(col+'/'+id).delete();
+}
+function goLocal(){if(loaded)return;local=true;loaded=true;S.events=[...SAMPLE.events];S.students=[...SAMPLE.students];S.regs=[...SAMPLE.regs];S.sites=[...SAMPLE.sites];S.finds=[];$('mode').style.display='block';render()}
+(async()=>{await null;
+ const timer=setTimeout(goLocal,10000);
+ try{db=await claude.use('db')}catch(e){db=null}
+ if(!db){clearTimeout(timer);goLocal();return}
+ let got=0;
+ for(const col of ['events','students','regs','sites','finds','meta','unis','adm','joint','gnews','opps','otm']){
+  db.collection(col).onSnapshot(snap=>{
+   if(local)return;
+   S[col]=snap.docs.map(d=>({id:d.id,...d.data()}));S[col+'Got']=1;
+   got|=({events:1,students:2,regs:4,sites:0,finds:0,meta:0,unis:0,adm:0,joint:0,gnews:0,opps:0,otm:0})[col];
+   if(got===7){clearTimeout(timer);loaded=true}
+   render();
+  },()=>{clearTimeout(timer);goLocal()});
+ }
+})();
+
+/* ---------- calendar ---------- */
+function onDay(e,d){const s=e.start,en=e.end||e.start;return d>=s&&d<=en}
+function chip(e){return `<button class="chip" data-e="${esc(e.id)}" style="--t:${tcol(e.type)}"><b>${ic(e.type)}${esc(tname(e.type))}</b><span>${esc(e.title)}</span></button>`}
+function renderCal(){
+ const y=view.getFullYear(),m=view.getMonth();
+ $('mtitle').textContent=MON[m]+' '+y;
+ const first=new Date(y,m,1),off=(first.getDay()+6)%7,start=new Date(y,m,1-off);
+ const weeks=Math.ceil((off+new Date(y,m+1,0).getDate())/7);
+ let h=['Du','Se','Ch','Pa','Ju','Sh','Ya'].map(d=>`<div class="dow">${d}</div>`).join('');
+ let ag='';
+ for(let i=0;i<weeks*7;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d);
+  const es=S.events.concat(admEv()).filter(e=>e.start&&onDay(e,k)),dls=S.events.filter(e=>e.deadline===k);
+  const out=d.getMonth()!==m;
+  h+=`<div class="day${out?' out':''}${k===TODAY?' now':''}"><span class="dn">${d.getDate()}</span>${es.map(chip).join('')}${dls.map(e=>`<span class="dl">Muddat: ${esc(e.title.slice(0,22))}</span>`).join('')}</div>`;
+  if(!out&&(es.length||dls.length))ag+=`<div class="ag"><span class="dn">${d.getDate()} ${MON[m].slice(0,3).toLowerCase()}</span><div class="chips">${es.map(chip).join('')}${dls.map(e=>`<span class="dl">Muddat: ${esc(e.title)}</span>`).join('')}</div></div>`;
+ }
+ $('grid').innerHTML=h;
+ renderYSlides();
+ $('agenda').innerHTML=ag||'<p class="empty">Bu oyda tadbir yo\'q.</p>';
+ $('legend').innerHTML=Object.entries(TYPES).map(([k,v])=>`<span style="--t:${v[1]}">${ic(k)}${v[0]}</span>`).join('');
+ const items=[];
+ for(const a of admEv()){const dd=Math.round((parse(a.start)-parse(TODAY))/864e5);if(dd>=0&&dd<=21)items.push({d:a.start,e:a,tag:`<span class="tag warn">${dd===0?'Bugun':dd+' kun qoldi'}</span>`,txt:'Qabul taqvimi'+(a.adm.conf?'':' · taxminiy sana')})}
+ for(const e of S.events){
+  const dd=e.deadline&&(parse(e.deadline)-parse(TODAY))/864e5;
+  if(e.deadline&&dd>=0&&dd<=14)items.push({d:e.deadline,e,tag:`<span class="tag warn">${dd===0?'Bugun':dd+' kun qoldi'}</span>`,txt:`Ro'yxat muddati · ${regsOf(e.id).length} o'quvchi yozilgan`});
+  const end=e.end||e.start,pend=regsOf(e.id).filter(r=>r.status==='registered').length;
+  if(end<TODAY&&pend)items.push({d:end,e,tag:`<span class="tag wait">Natija kutilmoqda</span>`,txt:`${pend} o'quvchining natijasi kiritilmagan`});
+ }
+ items.sort((a,b)=>a.d<b.d?-1:1);
+ $('watch').innerHTML=items.length?items.slice(0,8).map(i=>`<li><span class="d">${esc(fmtU(i.d))}</span><div><button class="chip" data-e="${esc(i.e.id)}" style="--t:${tcol(i.e.type)}"><b>${ic(i.e.type)}${esc(tname(i.e.type))}</b><span>${esc(i.e.title)}</span></button><span class="note">${esc(i.txt)}</span></div>${i.tag}</li>`).join(''):'<li class="note">Yaqin 14 kunda muddat yo\'q, barcha natijalar kiritilgan.</li>';
+}
+
+/* ---------- category calendars ---------- */
+const shortInfo=e=>{const t=(e.summary||(e.post||'').split('— — —')[0].trim().split(/\n\s*\n/)[0]||'').trim();return t.length>280?t.slice(0,277)+'…':t};
+const evsOf=c=>S.events.filter(e=>catOf(e)===c);
+const dateKey=e=>e.start||e.deadline||'';
+function ytabs(cur){return CATK.map(k=>`<a href="#y/${k}" style="--t:${CATS[k].c}"${k===cur?' aria-current="page"':''}>${ic(CATS[k].t)}${esc(CATS[k].n)} <b>${evsOf(k).filter(e=>(e.end||e.start||e.deadline||'9999')>=TODAY).length}</b></a>`).join('')}
+function renderYSlides(){
+ const y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1),off=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
+ $('ytabs').innerHTML=ytabs('');
+ $('yslides').innerHTML=CATK.map(k=>{const C=CATS[k],es=evsOf(k);
+  const busy=new Set();es.forEach(e=>{if(e.start){const s=parse(e.start),en=parse(e.end||e.start);for(let d=new Date(s);d<=en;d.setDate(d.getDate()+1))busy.add(ymd(d))}if(e.deadline)busy.add('dl'+e.deadline)});
+  let g=['D','S','C','P','J','S','Y'].map(d=>`<i class="yd">${d}</i>`).join('')+'<i></i>'.repeat(off);
+  for(let d=1;d<=dim;d++){const k2=y+'-'+pad(m+1)+'-'+pad(d);g+=`<i class="${busy.has(k2)?'on':''}${busy.has('dl'+k2)?' dl':''}${k2===TODAY?' now':''}">${d}</i>`}
+  const up=es.filter(e=>(e.end||e.start||e.deadline||'')>=TODAY).sort((a,b)=>dateKey(a).localeCompare(dateKey(b)));
+  const inMonth=es.filter(e=>[e.start,e.end,e.deadline].some(x=>x&&x.slice(0,7)===y+'-'+pad(m+1))).length;
+  return `<a class="ycard" href="#y/${k}" style="--t:${C.c}"><div class="ych">${ic(C.t)}<b>${esc(C.n)}</b></div>
+  <div class="note">${MON[m]} ${y}: ${inMonth} ta tadbir · kelgusi ${up.length} ta</div>
+  <div class="ymini">${g}</div>
+  <ul class="ynext">${up.slice(0,2).map(e=>`<li><span>${esc(fmtU(dateKey(e)))}</span>${esc(e.title)}</li>`).join('')||'<li class="note">Kelgusi tadbir hali kiritilmagan</li>'}</ul>
+  <span class="ygo">Barcha tanlovlarni ko'rish ›</span></a>`}).join('');
+}
+$('yprev').onclick=()=>$('yslides').scrollBy({left:-$('yslides').clientWidth*.8,behavior:'smooth'});
+$('ynext').onclick=()=>$('yslides').scrollBy({left:$('yslides').clientWidth*.8,behavior:'smooth'});
+let ycat='fan',yw='up';
+function renderY(){
+ if($('v-yonalish').hidden)return;
+ const C=CATS[ycat];
+ $('ytitle').innerHTML=`<span style="color:${C.c}">${ic(C.t)}</span> ${esc(C.n)}`;
+ $('ytabs2').innerHTML=ytabs(ycat);$('ydesc').textContent=C.d;
+ document.querySelectorAll('[data-yw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.yw===yw));
+ const sl=$('ysub');sl.hidden=ycat!=='ijod';if(ycat==='ijod')keepSel(sl,optList(SUBS,'Barcha ijodiy turlar'));
+ const sb=ycat==='ijod'?sl.value:'',q=$('yq').value.trim().toLowerCase();
+ let L=evsOf(ycat).filter(e=>{const end=e.end||e.start||e.deadline||'';return(yw==='all'||(yw==='up'?!end||end>=TODAY:end&&end<TODAY))&&(!sb||e.sub===sb)&&(!q||[e.title,e.place,e.audience,e.summary,e.post].join(' ').toLowerCase().includes(q))});
+ L.sort((a,b)=>yw==='past'?dateKey(b).localeCompare(dateKey(a)):(dateKey(a)||'9999').localeCompare(dateKey(b)||'9999'));
+ $('ylist').innerHTML=L.length?L.map(e=>{const d=parse(dateKey(e)),src=safeUrl(e.source),reg=safeUrl(e.regUrl),info=shortInfo(e);
+  return `<article class="yitem" style="--t:${C.c}"><div class="ydate">${d?`<b>${d.getDate()}</b><span>${MON[d.getMonth()].slice(0,3).toLowerCase()} ${d.getFullYear()}</span>`:'<span>Sana<br>noma\'lum</span>'}</div>
+  <div class="ybody"><div class="oph">${ttag(e.type)}${e.sub?`<span class="tag wait">${esc(e.sub)}</span>`:''}${e.byAgent?'<span class="tag ok">Agent topgan</span>':''}</div>
+  <h4>${esc(e.title)}</h4>${info?`<p>${esc(info)}</p>`:''}
+  <dl><dt>Sana</dt><dd>${e.start?esc(fmtD(e.start))+(e.end&&e.end!==e.start?' – '+esc(fmtD(e.end)):''):'aniqlanmagan'}</dd>${e.deadline?`<dt>Ro'yxat muddati</dt><dd><b>${esc(fmtD(e.deadline))}</b></dd>`:''}${e.audience?`<dt>Kimlar uchun</dt><dd>${esc(e.audience)}</dd>`:''}${e.place?`<dt>Joyi / format</dt><dd>${esc(e.place)}</dd>`:''}${e.prize?`<dt>Sovrin</dt><dd>${esc(e.prize)}</dd>`:''}</dl>
+  <div class="row">${src?`<a class="btn pri" href="${esc(src)}" target="_blank" rel="noopener">Batafsil ma'lumot</a>`:''}${reg&&reg!==src?`<a class="btn" href="${esc(reg)}" target="_blank" rel="noopener">Ro'yxatdan o'tish</a>`:''}<button data-open="${esc(e.id)}">Platformada ochish</button></div></div></article>`}).join(''):`<p class="empty">${yw==='up'?"Bu yo'nalishda kelgusi tanlov hali kiritilmagan. Izlovchi agent har kuni qidiradi.":"Bu yerda hozircha hech narsa yo'q."}</p>`;
+ const ag=S.finds.filter(f=>(f.status||'new')==='new'&&(f.cat===ycat||(!f.cat&&CATMAP[f.type]===ycat))).length;
+ $('ynote').textContent=ag?`Izlovchi agent bu yo'nalishda yana ${ag} ta sanasi aniqlanmagan topilmani "Izlovchi" bo'limiga qo'ydi.`:'';
+}
+document.querySelectorAll('[data-yw]').forEach(b=>b.onclick=()=>{yw=b.dataset.yw;renderY()});
+$('ysub').addEventListener('change',renderY);$('yq').addEventListener('input',renderY);
+
+/* ---------- hover card ---------- */
+const pop=$('pop');let hideT=0,popFor=null;
+function popHtml(e){
+ if(e.adm){const a=e.adm,u=safeUrl(a.src);return `${ttag('qabul')}<h4>${esc(a.title)}</h4><div class="note">${esc(fmtU(a.start))}${a.end&&a.end!==a.start?' – '+esc(fmtU(a.end)):''} · ${a.conf?'tasdiqlangan':'taxminiy sana'}</div>${a.note?`<p style="font-size:14px">${esc(a.note)}</p>`:''}<div class="row">${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Manba</a>`:''}<button data-gograd="${String(e.id).startsWith('o:')?'g-opps':'g-adm'}">Bitiruvchilar bo'limi</button></div>`}
+ const rs=regsOf(e.id),won=rs.filter(r=>r.status==='winner'||r.status==='prize'),part=rs.filter(r=>r.status==='participated'),reg=rs.filter(r=>r.status==='registered');
+ const name=r=>esc(stu(r.studentId)?.name||"O'quvchi");
+ let ach=won.length?`<ul>${won.map(r=>{const pl=r.status==='winner'?1:(parseInt(r.award)||0);return `<li><span class="medal m${pl>=1&&pl<=3?pl:0}">${pl>=1&&pl<=3?pl:'★'}</span><span><b>${name(r)}</b> · ${esc(r.award||STAT[r.status])}</span></li>`}).join('')}</ul>`:'';
+ if(part.length)ach+=`<p class="note">Ishtirok etdi: ${part.map(name).join(', ')}</p>`;
+ if(!won.length&&!part.length)ach=`<p class="note">${reg.length?reg.length+" o'quvchi ro'yxatdan o'tgan. Natijalar hali yo'q.":"Hali yutuqlar yo'q."}</p>`;
+ const u=safeUrl(e.regUrl);
+ return `${ttag(e.type)}<h4>${esc(e.title)}</h4>
+ <div class="note">${esc(fmtU(e.start))}${e.end&&e.end!==e.start?' – '+esc(fmtU(e.end)):''}${e.deadline?' · muddat '+esc(fmtU(e.deadline)):''}</div>
+ ${e.prize?`<div class="note">Sovrin: ${esc(e.prize)}</div>`:''}
+ <b style="display:block;margin-top:10px;font-size:14px">Yutuqlar</b>${ach}
+ <div class="row">${u?`<a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Ro'yxatdan o'tish</a>`:''}<button data-open="${esc(e.id)}">Batafsil</button></div>`;
+}
+function showPop(btn){
+ const e=ev(btn.dataset.e);if(!e)return;clearTimeout(hideT);popFor=btn;
+ pop.innerHTML=popHtml(e);pop.style.display='block';
+ const r=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+ let x=r.left+scrollX,yy=r.bottom+scrollY+6;
+ if(x+pw>scrollX+innerWidth-8)x=scrollX+innerWidth-pw-8;
+ if(r.bottom+ph+6>innerHeight&&r.top>ph)yy=r.top+scrollY-ph-6;
+ pop.style.left=Math.max(8,x)+'px';pop.style.top=yy+'px';
+}
+const hidePop=()=>{hideT=setTimeout(()=>{pop.style.display='none';popFor=null},180)};
+document.addEventListener('mouseover',ev2=>{const c=ev2.target.closest('.chip');if(c&&matchMedia('(hover:hover)').matches)showPop(c);else if(ev2.target.closest('#pop'))clearTimeout(hideT)});
+document.addEventListener('mouseout',ev2=>{if(ev2.target.closest('.chip,#pop'))hidePop()});
+document.addEventListener('focusin',ev2=>{const c=ev2.target.closest('.chip');if(c)showPop(c)});
+document.addEventListener('click',ev2=>{
+ const c=ev2.target.closest('.chip');
+ if(c){if(popFor===c&&pop.style.display==='block'&&!matchMedia('(hover:hover)').matches){openEvent(c.dataset.e)}else showPop(c);return}
+ const gg=ev2.target.closest('[data-gograd]');if(gg){pop.style.display='none';location.hash='bitiruvchilar';const t=gg.dataset.gograd||'g-adm';setTimeout(()=>$(t).scrollIntoView(),50);return}
+ const o=ev2.target.closest('[data-open]');if(o){pop.style.display='none';openEvent(o.dataset.open);return}
+ if(!ev2.target.closest('#pop'))pop.style.display='none';
+});
+document.addEventListener('keydown',k=>{if(k.key==='Escape')pop.style.display='none'});
+
+/* ---------- event dialog ---------- */
+const dlg=$('dlg');let dlgId=null;
+function openEvent(id){if(/^[ao]:/.test(String(id))){pop.style.display='none';location.hash='bitiruvchilar';setTimeout(()=>$(String(id)[0]==='o'?'g-opps':'g-adm').scrollIntoView(),50);return}dlgId=id;renderDlg();if(!dlg.open)dlg.showModal()}
+function renderDlg(){
+ const e=ev(dlgId);if(!e){if(dlg.open)dlg.close();return}
+ const rs=regsOf(e.id),u=safeUrl(e.regUrl),src=safeUrl(e.source);
+ const others=S.students.filter(s=>!rs.some(r=>r.studentId===s.id));
+ $('dlgc').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div>${ttag(e.type)}<h2 style="margin-top:8px">${esc(e.title)}</h2></div><button data-x aria-label="Yopish">✕</button></div>
+ <div class="post card">${esc(e.post||'')}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${u?`<a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Ro'yxatdan o'tish</a>`:''}${src?`<a class="btn" href="${esc(src)}" target="_blank" rel="noopener">Asosiy manba</a>`:''}<button data-copy>Postni nusxalash</button><button data-del style="color:#c22d18">O'chirish</button></div>
+ <h3>Ro'yxatdagi o'quvchilar va natijalar</h3>
+ ${rs.length?`<div class="scroll"><table class="regs"><thead><tr><th>O'quvchi</th><th>Holat</th><th>Mukofot / o'rin</th><th></th></tr></thead><tbody>${rs.map(r=>`<tr data-r="${esc(r.id)}"><td><b>${esc(stu(r.studentId)?.name||"O'quvchi")}</b></td><td><select data-f="status" aria-label="Holat">${Object.entries(STAT).map(([k,v])=>`<option value="${k}"${r.status===k?' selected':''}>${v}</option>`).join('')}</select></td><td><input data-f="award" value="${esc(r.award||'')}" placeholder="masalan, 2-o'rin" aria-label="Mukofot"></td><td><button data-unreg aria-label="Ro'yxatdan chiqarish">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Hali hech kim ro\'yxatga olinmagan.</p>'}
+ ${others.length?`<div style="display:flex;gap:8px;flex-wrap:wrap"><select id="addStu" style="flex:1 1 14em" aria-label="O'quvchi tanlash">${others.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.group)})</option>`).join('')}</select><button data-addreg>Ro'yxatga qo'shish</button></div>`:''}
+ <div class="msg" id="dmsg" role="status"></div>`;
+}
+dlg.addEventListener('click',async x=>{
+ const e=ev(dlgId);if(x.target===dlg){dlg.close();return}
+ if(x.target.closest('[data-x]'))dlg.close();
+ else if(x.target.closest('[data-copy]')){try{await navigator.clipboard.writeText(e.post||'');msg($('dmsg'),'Post nusxalandi.')}catch(_){msg($('dmsg'),'Nusxalab bo\'lmadi: matnni belgilab oling.',1)}}
+ else if(x.target.closest('[data-del]')){
+  const b=x.target.closest('[data-del]');
+  if(b.dataset.sure){for(const r of regsOf(e.id))await del('regs',r.id);await del('events',e.id);dlg.close()}
+  else{b.dataset.sure=1;b.textContent='Rostdan o\'chirilsinmi?'}
+ }
+ else if(x.target.closest('[data-unreg]')){await del('regs',x.target.closest('tr').dataset.r)}
+ else if(x.target.closest('[data-addreg]')){const sid=$('addStu').value;await put('regs',{id:e.id+'_'+sid,eventId:e.id,studentId:sid,status:'registered',award:''})}
+});
+dlg.addEventListener('change',async x=>{
+ const tr=x.target.closest('tr[data-r]');if(!tr)return;
+ const r=S.regs.find(r=>r.id===tr.dataset.r);if(!r)return;
+ const nr={...r,[x.target.dataset.f]:x.target.value,updated:TODAY};
+ try{await put('regs',nr);msg($('dmsg'),'Saqlandi. Portfolio yangilandi.')}catch(_){msg($('dmsg'),'Saqlab bo\'lmadi.',1)}
+});
+dlg.addEventListener('close',()=>{dlgId=null});
+
+/* ---------- add event ---------- */
+$('etype').innerHTML=Object.entries(TYPES).filter(([k])=>k!=='qabul').map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('siteCat').innerHTML='<option value="">Umumiy</option>'+CATK.map(k=>`<option value="${k}">${CATS[k].n}</option>`).join('');
+$('ecat').innerHTML=CATK.map(k=>`<option value="${k}">${CATS[k].n}</option>`).join('')+'<option value="">Boshqa</option>';
+$('esub').innerHTML='<option value="">Tanlanmagan</option>'+SUBS.map(x=>`<option>${x}</option>`).join('');
+const syncSub=()=>{$('esubL').hidden=$('ecat').value!=='ijod'};
+const setCat=(c,t,sub)=>{$('ecat').value=CATS[c]?c:(CATMAP[t]||'');$('esub').value=SUBS.includes(sub)?sub:'';syncSub()};
+$('etype').addEventListener('change',()=>setCat('',$('etype').value,''));$('ecat').addEventListener('change',syncSub);setCat('','olympiad','');
+let sample=null;try{window.claude?.use('sample').then(s=>{sample=s}).catch(()=>{})}catch(_){}
+$('aform').addEventListener('submit',async f=>{
+ f.preventDefault();const url=$('aurl').value.trim(),text=$('atext').value.trim(),b=$('abtn');
+ if(!sample){msg($('amsg'),"Claude bu oynada mavjud emas. Ma'lumotlarni o'ng tomondagi formaga qo'lda kiriting.",1);$('ereg').value=url;return}
+ b.disabled=true;msg($('amsg'),'Claude tadbirni o\'rganmoqda…');
+ const prompt=`Sen o'quv markazi uchun tadbirlar e'lonlarini yozuvchi muharrirsan. Bugun ${TODAY}.
+Quyidagi tadbir havolasi va sahifa matnini batafsil o'rganib chiq. Faqat matndagi faktlarga tayan; matnda yo'q narsani to'qima, noma'lum maydonni bo'sh qoldir. Matn berilmagan bo'lsa, havoladan bilish mumkin bo'lgan narsalar bilan cheklan va postda ma'lumotlar tasdiqlanishi kerakligini ayt.
+Faqat JSON qaytar:
+{"title":"qisqa nom","type":"olympiad|hackathon|contest|conference|grant|sport|volunteer","start":"YYYY-MM-DD","end":"YYYY-MM-DD yoki bo'sh","deadline":"YYYY-MM-DD yoki bo'sh","regUrl":"ro'yxatdan o'tish havolasi (https) yoki asosiy havola","cat":"fan|sport|it|ijod|volontyor yoki bo'sh (fan=ilmiy fan olimpiadasi, it=dasturlash yoki robototexnika, ijod=teatr, rasm, musiqa, she'r yoki hikoya)","sub":"ijod uchun: Teatr|Rasm|Musiqa|She'r|Hikoya yoki bo'sh","prize":"sovrin qisqa","post":"o'zbek tilida (lotin) 3-5 xatboshidan iborat e'lon: nima, kim uchun, shartlar, sovrinlar, qanday ro'yxatdan o'tish. Emoji va xeshteg ishlatma. Manba va sanani yozma, ular avtomatik qo'shiladi."}
+HAVOLA: ${url}
+SAHIFA MATNI:
+${text||'(berilmagan)'}`;
+ try{
+  const r=await sample.json(prompt,{modelTier:'default'});
+  $('etitle').value=r.title||'';$('etype').value=TYPES[r.type]?r.type:'contest';setCat(r.cat,$('etype').value,r.sub);
+  $('estart').value=/^\d{4}-\d\d-\d\d$/.test(r.start||'')?r.start:'';$('eend').value=/^\d{4}-\d\d-\d\d$/.test(r.end||'')?r.end:'';
+  $('edl').value=/^\d{4}-\d\d-\d\d$/.test(r.deadline||'')?r.deadline:'';
+  $('ereg').value=safeUrl(r.regUrl)||url;$('eprize').value=r.prize||'';$('epost').value=r.post||'';
+  msg($('amsg'),"Post tayyor. O'ng tomonda tekshirib, saqlang.");
+ }catch(err){msg($('amsg'),err&&err.code==='rate_limited'?"Juda ko'p so'rov. Birozdan keyin qayta urinib ko'ring.":"Tahlil qilib bo'lmadi. Ma'lumotlarni qo'lda kiriting.",1);$('ereg').value=url}
+ b.disabled=false;
+});
+let pendingFind=null;
+$('eform').addEventListener('submit',async f=>{
+ f.preventDefault();
+ const src=safeUrl($('aurl').value.trim())||safeUrl($('ereg').value.trim());
+ const e={id:nid('e'),title:$('etitle').value.trim(),type:$('etype').value,start:$('estart').value,end:$('eend').value,deadline:$('edl').value,regUrl:safeUrl($('ereg').value.trim()),prize:$('eprize').value.trim(),source:src,created:TODAY,cat:$('ecat').value,sub:$('ecat').value==='ijod'?$('esub').value:''};
+ const when=fmtU(e.start)+' '+e.start.slice(0,4)+(e.end&&e.end!==e.start?' – '+fmtU(e.end):'');
+ e.post=($('epost').value.trim()+`\n\n— — —\nAsosiy manba: ${src||'ko\'rsatilmagan'}\nSana: ${when}${e.deadline?" · ro'yxat muddati "+fmtU(e.deadline):''}\nE'lon qilingan: ${fmtU(TODAY)} ${TODAY.slice(0,4)}`).trim();
+ try{
+  await put('events',e);let n=0;
+  if($('eauto').checked)for(const s of S.students)if((s.ints||[]).includes(e.type)){await put('regs',{id:e.id+'_'+s.id,eventId:e.id,studentId:s.id,status:'registered',award:''});n++}
+  if(pendingFind){const fd=S.finds.find(x=>x.id===pendingFind);if(fd){try{await put('finds',{...fd,status:'approved',eventId:e.id});toast("Topilma taqvimga qo'shildi va \"Qo'shilgan\" bo'limiga o'tdi.")}catch(_){}}pendingFind=null}
+  msg($('emsg'),`E'lon qilindi. ${n} o'quvchi avtomatik ro'yxatga olindi.`);
+  f.target.reset();$('eauto').checked=true;$('aform').reset();setCat('','olympiad','');
+  view=parse(e.start)||new Date();view.setDate(1);
+ }catch(_){msg($('emsg'),"Saqlab bo'lmadi. Huquqingizni tekshiring.",1)}
+});
+
+/* ---------- students ---------- */
+const AVC=['#ff5d47','#3a86ff','#2ec4a0','#7b5cff','#ff9f1c','#e0447a'];
+const avc=id=>AVC[[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
+const initials=n=>String(n||'?').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+const ints=(sel,name)=>Object.entries(TYPES).filter(([k])=>k!=='qabul').map(([k,v])=>`<label class="cb"><input type="checkbox" name="${name}" value="${k}"${sel.includes(k)?' checked':''}>${v[0]}</label>`).join('');
+$('sints').innerHTML=ints([],'si');
+function renderStudents(){
+ $('slist').innerHTML=S.students.length?S.students.map(s=>{
+  const rs=S.regs.filter(r=>r.studentId===s.id),w=rs.filter(r=>r.status==='winner'||r.status==='prize').length;
+  return `<div class="st" data-s="${esc(s.id)}"><span class="av" style="background:${avc(s.id)}">${esc(initials(s.name))}</span><div><b style="font:600 19px Fredoka,sans-serif">${esc(s.name)}</b><br><span class="note">${esc(s.group)} · ${rs.length} tadbir</span> ${w?`<span class="stars">${'★'.repeat(Math.min(w,5))} ${w} sovrinli o'rin</span>`:''}</div><button data-pf="${esc(s.id)}">Portfolio</button><div class="ints">${ints(s.ints||[],'i'+s.id)}</div></div>`}).join(''):'<p class="empty">O\'quvchilar hali yo\'q. O\'ng tomondagi formadan qo\'shing.</p>';
+}
+$('slist').addEventListener('change',async x=>{
+ const box=x.target.closest('[data-s]');if(!box)return;const s=stu(box.dataset.s);
+ await put('students',{...s,ints:[...box.querySelectorAll('input:checked')].map(i=>i.value)});
+});
+$('slist').addEventListener('click',x=>{const b=x.target.closest('[data-pf]');if(b){$('pstu').value=b.dataset.pf;location.hash='portfolio'}});
+$('sform').addEventListener('submit',async f=>{
+ f.preventDefault();
+ const s={id:nid('u'),name:$('sname').value.trim(),group:$('sgroup').value.trim(),ints:[...document.querySelectorAll('[name=si]:checked')].map(i=>i.value)};
+ try{await put('students',s);msg($('smsg'),"Qo'shildi.");f.target.reset()}catch(_){msg($('smsg'),"Saqlab bo'lmadi.",1)}
+});
+
+/* ---------- portfolio ---------- */
+function achOf(sid){return S.regs.filter(r=>r.studentId===sid&&r.status!=='registered').map(r=>({r,e:ev(r.eventId)})).filter(x=>x.e).sort((a,b)=>a.e.start<b.e.start?1:-1)}
+function sheetHtml(sid,lang,tr){
+ const s=stu(sid);if(!s)return '<p class="empty" style="color:#4f5f58">O\'quvchi tanlang.</p>';
+ const t=L[lang],a=achOf(sid),wins=a.filter(x=>x.r.status==='winner'||x.r.status==='prize').length;
+ const df=d=>{const p=parse(d);if(lang==='uz')return fmtU(d)+' '+d.slice(0,4);try{return new Intl.DateTimeFormat(t.loc,{day:'numeric',month:'short',year:'numeric'}).format(p)}catch(_){return d}};
+ return `<div class="hd"><span class="av" style="background:${avc(s.id)}">${esc(initials(s.name))}</span><div><h2>${esc(s.name)}</h2><div class="sub">${esc(t.t)} · ${esc(t.g)}: ${esc(s.group)}</div></div></div>
+ <div class="nums"><div><b>${a.length}</b>${esc(t.p)}</div><div><b>${wins}</b>${esc(t.w)}</div></div>
+ <h3>${esc(t.a)}</h3>
+ <div class="ach">${a.length?a.map(({r,e})=>{const x=tr&&tr[e.id]||{};const src=safeUrl(e.source);return `<div><time>${esc(df(e.start))}</time><span><b>${esc(x.title||e.title)}</b><small>${esc(t.ty[e.type]||e.type)}${src?` · ${esc(t.src)}: <a href="${esc(src)}">${esc(src)}</a>`:''}</small></span><span class="res${r.status==='winner'?' w':''}">${esc(t.st[r.status])}${(x.award||r.award)?' · '+esc(x.award||r.award):''}</span></div>`}).join(''):'<p style="color:#4f5f58">—</p>'}</div>
+ <p style="color:#4f5f58;font-size:12px;margin-top:18px">${esc(t.gen)}: ${esc(df(TODAY))}</p>`;
+}
+
+
+
+/* ---------- OTMlar katalogi ---------- */
+const OTMK={
+ davlat:{n:'Davlat OTMlari',c:'#2b50d8',l:`O'zbekiston Milliy universiteti|nuu.uz
+Jahon iqtisodiyoti va diplomatiya universiteti|www.uwed.uz
+Toshkent davlat iqtisodiyot universiteti|tsue.uz
+Toshkent davlat texnika universiteti|tdtu.uz
+Toshkent davlat transport universiteti|tstu.uz
+Toshkent davlat yuridik universiteti|tsul.uz
+Toshkent davlat pedagogika universiteti|tdpu.uz
+Toshkent davlat sharqshunoslik universiteti|tsuos.uz
+Toshkent davlat o'zbek tili va adabiyoti universiteti|tsuull.uz
+Toshkent axborot texnologiyalari universiteti|tuit.uz
+Toshkent davlat agrar universiteti|tdau.uz
+Toshkent arxitektura-qurilish universiteti|taq.edu.uz
+Toshkent tibbiyot akademiyasi|tma.uz
+Toshkent pediatriya tibbiyot instituti|tashpmi.uz
+Toshkent farmatsevtika instituti|pharmi.uz
+O'zbekiston davlat jahon tillari universiteti|uzswlu.uz
+O'zbekiston jurnalistika va ommaviy kommunikatsiyalar universiteti|uzjoku.uz
+O'zbekiston xalqaro islom akademiyasi|iiau.uz
+Kamoliddin Behzod nomidagi Milliy rassomlik va dizayn instituti|mrdi.uz
+O'zbekiston davlat konservatoriyasi|konservatoriya.uz
+O'zbekiston davlat san'at va madaniyat instituti|dsmi.uz
+O'zbekiston davlat jismoniy tarbiya va sport universiteti|jtsu.uz
+Chirchiq davlat pedagogika universiteti|cspi.uz
+Guliston davlat universiteti|guldu.uz
+Jizzax davlat pedagogika universiteti|jspi.uz
+Jizzax politexnika instituti|jizpi.uz
+Andijon davlat universiteti|adu.uz
+Andijon davlat tibbiyot instituti|adti.uz
+Andijon davlat chet tillari instituti|adchti.uz
+Farg'ona davlat universiteti|fdu.uz
+Farg'ona politexnika instituti|ferpi.uz
+Namangan davlat universiteti|namdu.uz
+Buxoro davlat universiteti|buxdu.uz
+Buxoro davlat tibbiyot instituti|bsmi.uz
+Qarshi davlat universiteti|qarshidu.uz
+Samarqand davlat universiteti|samdu.uz
+Samarqand davlat tibbiyot universiteti|sammu.uz
+Samarqand davlat chet tillar instituti|samdchti.uz
+Termiz davlat universiteti|tersu.uz
+Urganch davlat universiteti|urdu.uz
+Berdaq nomidagi Qoraqalpoq davlat universiteti|karsu.uz
+Nukus davlat pedagogika instituti|ndpi.uz
+Navoiy davlat universiteti|nspi.uz
+O'zbekiston-Finlyandiya pedagogika instituti|uzfi.uz
+"Ipak yo'li" turizm va madaniy meros xalqaro universiteti|univ-silkroad.uz
+Yangi O'zbekiston universiteti|newuu.uz
+Yashil universitet – Green University|greenuniversity.uz
+Geologiya fanlari universiteti|uzgeouniver.uz`},
+ nodavlat:{n:'Nodavlat universitetlar',c:'#7b3fe4',l:`Alfraganus University|alfraganusuniversity.uz
+Acharya University|acharya.uz
+British Management University|bmu-edu.uz
+Central Asian University|centralasian.uz
+Aniq va ijtimoiy fanlar universiteti|uess.uz
+Axborot texnologiyalari va menejment universiteti|atmu.uz
+Buxoro innovatsiyalar universiteti|buxiu.uz
+Buxoro psixologiya va xorijiy tillar instituti|buxpxti.uz
+Central Asian Medical University|camuf.uz
+Diplomat University|diplomat.university
+EMU University|emuni.uz
+Fan va texnologiyalar universiteti|usat.uz
+Farg'ona shahridagi Koreya xalqaro universiteti|kiuf.uz
+Farmatsevtika ta'lim va tadqiqot instituti|ftti.uz
+Iqtisodiyot va pedagogika universiteti|ipu-edu.uz
+International School of Finance Technology and Science|isft.uz
+IT Park University|itpu.uz
+Japan Digital University|jdu.uz
+Ma'mun universiteti|mamunedu.uz
+Millat Umidi universiteti|university.cambridge.uz
+Navoiy innovatsiyalar instituti|niuedu.uz
+Oriental universiteti|orientaluniversity.uz
+Osiyo xalqaro universiteti|oxu.uz
+PDP University|university.pdp.uz
+Perfect University|perfectuniversity.uz
+Profi University|profiuniversity.uz
+Qarshi xalqaro universiteti|kiu.uz
+Qo'qon universiteti|kokanduni.uz
+Renessans ta'lim universiteti|renessans-edu.uz
+Samarqand xalqaro texnologiya universiteti|siut.uz
+SAMBHRAM universiteti|sambhram.uz
+STARS International University|stars.university
+Tashkent International University|tiu.uz
+Tashkent International University of Education|tiue.uz
+TEAM University|teamuni.uz
+Termiz iqtisodiyot va servis universiteti|tisu.uz
+The Oxus University|oxusuniversity.uz
+Toshkent amaliy fanlar universiteti|utas.uz
+Toshkent kimyo xalqaro universiteti|kiut.uz
+University of Business and Science|ubsuzbekistan.uz
+University of Economics and Pedagogy|uniep.uz
+University of Management and Future Technologies|umft.uz
+Urganch innovatsion universiteti|uriu.uz
+Xalqaro Nordik universiteti|nordicuniversity.org
+Yangi asr universiteti|yangiasr.uz
+Turan International University|tiu-edu.uz
+Turon universiteti|turonuniversity.uz
+Toshkent gumanitar fanlar universiteti|tgfu.uz`},
+ xorijiy:{n:'Xorijiy universitetlar va filiallar',c:'#e0623a',l:`Toshkent shahridagi Adju universiteti|ajou.uz|Janubiy Koreya
+Toshkent shahridagi Inha universiteti|inha.uz|Janubiy Koreya
+Toshkent shahridagi Puchon universiteti|but.uz|Janubiy Koreya
+Koreya xalqaro universiteti (Farg'ona)|kiuf.uz|Janubiy Koreya
+Toshkent shahridagi Amity universiteti|amity.uz|Hindiston
+O'zbekistondagi Sharda universiteti|shardauniversity.uz|Hindiston
+Toshkent shahridagi Singapur Menejmentni rivojlantirish instituti|www.mdis.uz|Singapur
+Toshkent shahridagi Turin politexnika universiteti|polito.uz|Italiya
+Toshkent Xalqaro Vestminster universiteti|www.westminster.uz|Buyuk Britaniya
+Webster universiteti ta'lim dasturlari markazi|www.webster.uz|AQSH
+Pisa University in Tashkent|www.pisa.uz|Italiya
+G.V. Plexanov nomidagi Rossiya iqtisodiyot universiteti Toshkent filiali|reu.uz|Rossiya
+I.M. Gubkin nomidagi Rossiya davlat neft va gaz universiteti Toshkent filiali|gubkin.uz|Rossiya
+M.V. Lomonosov nomidagi Moskva davlat universiteti Toshkent filiali|msu.uz|Rossiya
+D.I. Mendeleyev nomidagi Rossiya kimyo-texnologiya universiteti Toshkent filiali|muctr.uz|Rossiya
+Qozon Federal universiteti Jizzax filiali|kfujf.uz|Rossiya
+MISIS universiteti Olmaliq filiali|misis.uz|Rossiya
+MEI milliy tadqiqot universiteti Toshkent filiali|mpei.uz|Rossiya
+MMFI milliy tadqiqot yadro universiteti Toshkent filiali|tashkent.mephi.ru|Rossiya
+N.I. Pirogov nomidagi Rossiya milliy tadqiqot tibbiyot universiteti filiali|rsmu.ru|Rossiya
+A.I. Gersen nomidagi Rossiya davlat pedagogika universiteti filiali|www.herzen.spb.ru|Rossiya
+Sankt-Peterburg davlat universiteti Toshkent filiali|spbu.ru|Rossiya
+MGIMO Toshkent filiali|mgimo.ru|Rossiya
+Astraxan davlat texnika universiteti filiali|asttut.uz|Rossiya
+Belarus-O'zbekiston qo'shma tarmoqlararo amaliy texnik kvalifikatsiyalar instituti|sbumiptk.uz|Belarus–O'zbekiston
+Latviyaning Axborot tizimlari menejmenti oliy maktabi Farg'ona filiali|www.ismaeu.uz|Latviya
+Collegium Humanum Varshava menejment universiteti Andijon filiali|collegiumhumanum.uz|Polsha
+Turkiyaning Iqtisodiyot va texnologiyalar universiteti Toshkent filiali|www.etu.edu.tr|Turkiya
+S.A. Gerasimov nomidagi Butunrossiya davlat kinematografiya instituti filiali|vgik.uz|Rossiya
+Xalqaro qishloq xo'jaligi universiteti|www.iau.uz|Xalqaro`},
+ qoshma:{n:"Qo'shma dasturlarni tekshirish uchun",c:'#1f9d55',l:`O'zbekiston Milliy universiteti|nuu.uz
+Toshkent davlat iqtisodiyot universiteti|tsue.uz
+Toshkent davlat texnika universiteti|tdtu.uz
+Toshkent axborot texnologiyalari universiteti|tuit.uz
+Jahon iqtisodiyoti va diplomatiya universiteti|www.uwed.uz
+Toshkent davlat yuridik universiteti|tsul.uz
+Samarqand davlat universiteti|samdu.uz
+Samarqand davlat chet tillar instituti|samdchti.uz
+Buxoro davlat universiteti|buxdu.uz
+Farg'ona davlat universiteti|fdu.uz
+Namangan davlat universiteti|namdu.uz
+Andijon davlat universiteti|adu.uz
+Qarshi davlat universiteti|qarshidu.uz
+Termiz davlat universiteti|tersu.uz
+Urganch davlat universiteti|urdu.uz
+Guliston davlat universiteti|guldu.uz
+Toshkent davlat pedagogika universiteti|tdpu.uz
+O'zbekiston davlat jahon tillari universiteti|uzswlu.uz`},
+ filial:{n:'Davlat OTMlari filiallari',c:'#d98b00',l:`O'zbekiston Milliy universiteti Jizzax filiali|jbnuu.uz|O'zMU
+TATU Farg'ona filiali|tatuff.uz|TATU
+TATU Nukus filiali|tatunf.uz|TATU
+TATU Qarshi filiali|tuitkf.uz|TATU
+TATU Samarqand filiali|samtuit.uz|TATU
+TATU Urganch filiali|ubtuit.uz|TATU
+TATU Nurafshon filiali|tuit.uz|TATU
+TDIU Samarqand filiali|sbtsue.uz|TDIU
+SamDU Kattaqo'rg'on filiali|samdukf.uz|SamDU
+SamDU Urgut filiali|samduuf.uz|SamDU
+Samarqand veterinariya universiteti Nukus filiali|www.sdvunf.uz|SamVMI
+Samarqand veterinariya universiteti Toshkent filiali|svmitf.uz|SamVMI
+Toshkent davlat texnika universiteti Olmaliq filiali|tdtu.uz|TDTU
+Toshkent davlat texnika universiteti Qo'qon filiali|tdtukokand.uz|TDTU
+Toshkent kimyo-texnologiya instituti Shahrisabz filiali|stict.uz|TKTI
+Toshkent kimyo-texnologiya instituti Yangiyer filiali|tktiyf.uz|TKTI
+Toshkent tibbiyot akademiyasi Termiz filiali|ttatf.uz|TTA
+Toshkent tibbiyot akademiyasi Urganch filiali|tma.uz|TTA
+O'zbekiston davlat jismoniy tarbiya universiteti Nukus filiali|uzdjtsunf.uz|O'zDJTSU
+O'zbekiston davlat jismoniy tarbiya universiteti Farg'ona filiali|uzdjtsuff.uz|O'zDJTSU
+O'zbekiston davlat san'at va madaniyat instituti Farg'ona filiali|dsmi-qf.uz|O'zDSMI
+O'zbekiston davlat san'at va madaniyat instituti Nukus filiali|uzdsmi-nf.uz|O'zDSMI
+O'zbekiston davlat xoreografiya akademiyasi Urganch filiali|uzdxauf.uz|O'zDXA
+Navoiy davlat konchilik va texnologiyalar universiteti Nukus konchilik instituti|nkski.uz|NDKTU
+TIQXMMI MTU Qarshi irrigatsiya va agrotexnologiyalar instituti|tiiamekb.uz|TIQXMMI MTU
+TIQXMMI MTU Buxoro tabiiy resurslarni boshqarish instituti|tiiamebb.uz|TIQXMMI MTU`}
+};
+const OTMS=Object.entries(OTMK).flatMap(([k,v])=>v.l.split('\n').map(r=>{const [n,h,x]=r.split('|');return {k,n,u:'https://'+h,x:x||''}}));
+const OTMSRC=[["OTMlar statistikasi","OTMlarni hudud va mulkchilik shakli bo'yicha qidirish","https://stat.edu.uz/higher-edu/universities"],["Oliy ta'lim, fan va innovatsiyalar vazirligi","Oliy ta'limga oid yangiliklar va rasmiy ma'lumotlar","https://gov.uz/oz/edu"],["LexUZ","OTMlar tashkil etilishi va huquqiy maqomini tekshirish (Vazirlar Mahkamasining 489-son qarori)","https://lex.uz/ru/acts/-7054560"],["Bilim va malakalarni baholash agentligi","Qabul va test sinovlari","https://uzbmb.uz"],["Oliy ta'limga qabul","Qabul jarayonlari, ariza topshirish","https://my.uzbmb.uz"],["Infoedu","OTMlar, yo'nalishlar va kirish ballari","https://infoedu.uz"],["Kasbga yo'naltirish","O'quvchilar uchun kasb tanlash","https://kasb.maktab.uz"],["Milliy statistika qo'mitasi","OTMlar soni bo'yicha rasmiy statistika","https://stat.uz"]];
+const REGS=["Toshkent shahri","Toshkent viloyati","Andijon","Buxoro","Farg'ona","Jizzax","Xorazm","Namangan","Navoiy","Qashqadaryo","Qoraqalpog'iston","Samarqand","Sirdaryo","Surxondaryo"];
+function otmRegion(n){const R=[["Qoraqalpog'iston",['Nukus','Qoraqalpoq','Berdaq']],['Toshkent viloyati',['Chirchiq','Olmaliq','Nurafshon']],['Samarqand',['Samarqand','Kattaqo','Urgut','SamDU']],['Buxoro',['Buxoro']],['Andijon',['Andijon']],["Farg'ona",["Farg'ona","Qo'qon"]],['Namangan',['Namangan']],['Qashqadaryo',['Qarshi','Shahrisabz']],['Surxondaryo',['Termiz']],['Xorazm',['Urganch']],['Jizzax',['Jizzax']],['Sirdaryo',['Guliston','Yangiyer']],['Navoiy',['Navoiy']],['Toshkent shahri',['Toshkent']]];const fm=/(\S+) (filiali|konchilik instituti)$/.exec(n);if(fm){for(const [r,ks] of R)if(ks.some(k=>fm[1].includes(k)))return r}for(const [r,ks] of R)if(ks.some(k=>n.includes(k)))return r;return ''}
+function otmKind(n){const l=n.toLowerCase();if(l.includes('filial'))return 'Filial';for(const [k,v] of [['akademiya','Akademiya'],['konservatoriya','Konservatoriya'],['institut','Institut'],['oliy maktab','Oliy maktab'],['markaz','Markaz']])if(l.includes(k))return v;return 'Universitet'}
+function hid(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return 'm'+(h>>>0).toString(36)}
+function otmSeeds(){const joint=new Set(OTMS.filter(x=>x.k==='qoshma').map(x=>x.n)),out=[];
+ for(const x of OTMS){if(x.k==='qoshma'||(x.k==='nodavlat'&&x.u==='https://kiuf.uz'))continue;
+  const fil=x.k==='filial'||/filial/i.test(x.n);
+  out.push({id:hid(x.n),n:x.n,region:otmRegion(x.n),kind:otmKind(x.n),own:{davlat:'Davlat',nodavlat:'Nodavlat',xorijiy:'Xorijiy',filial:'Davlat'}[x.k],parent:x.k==='filial'?x.x:fil?x.n.replace(/ (Toshkent |Jizzax |Olmaliq |Farg'ona |Andijon )?filiali$/,''):'',partner:x.k==='xorijiy'?x.x:'',dirs:[],levels:[],forms:[],grant:'',feeMin:null,feeMax:null,req:'',joint:joint.has(x.n)?'Tekshirish kerak':'',diploma:'',url:x.u,license:'Tekshirilmagan',status:'ok',checked:'',src:[],note:''})}
+ return out}
+let otmSeeding=false;
+async function otmSeedDb(){if(otmSeeding||local||!db||S.otm.length)return;otmSeeding=true;
+ const m=(S.meta||[]).find(x=>x.id==='otm-seed');if(m)return;
+ try{await db.doc('meta/otm-seed').set({at:new Date().toISOString()});for(const o of otmSeeds()){const {id,...d}=o;await db.doc('otm/'+id).set(d)}}catch(_){}}
+function otmAll(){return S.otm&&S.otm.length?S.otm:otmSeeds()}
+const OF=[
+ ['region','Hudud',1,'sel'],['own','Davlat / nodavlat / xorijiy',1,'sel'],['dirs',"Ta'lim yo'nalishi",1,'arr'],['grant','Grant imkoniyati',1,'sel'],['fee','Kontrakt (yiliga, mln so\'mgacha)',1,'num'],
+ ['kind','OTM turi',0,'sel'],['branch','Bosh universitet yoki filial',0,'sel'],['partner','Xorijiy hamkor davlat',0,'sel'],['levels','Bakalavriat / magistratura',0,'arr'],['forms',"Ta'lim shakli",0,'arr'],['req','Qabul talablari',0,'txt'],['joint',"Qo'shma ta'lim dasturi",0,'sel'],['diploma','Diplom turi',0,'sel'],['site','Rasmiy veb-sayt',0,'sel'],['license','Litsenziya holati',0,'sel']];
+const ofv={};let otmMore=false,otmNew=false;
+function ofVal(o,k){if(k==='branch')return o.kind==='Filial'||o.parent?'Filial':'Bosh universitet';if(k==='site')return o.url?'Bor':"Yo'q";return o[k]}
+function renderOtmF(all){
+ const box=$('otmF');if(box.dataset.v===String(otmMore)+all.length&&box.children.length){return}
+ box.dataset.v=String(otmMore)+all.length;
+ const opts=k=>{const s=new Set();for(const o of all){const v=ofVal(o,k);(Array.isArray(v)?v:[v]).forEach(x=>{if(x)s.add(x)})}if(k==='region')REGS.forEach(r=>s.add(r));return [...s].sort((a,b)=>a.localeCompare(b,'uz'))};
+ const f=([k,n,main,t])=>t==='num'?`<label class="of">${esc(n)}<input type="number" min="0" step="1" data-otf="${k}" value="${esc(ofv[k]||'')}" placeholder="masalan 20"></label>`:t==='txt'?`<label class="of">${esc(n)}<input data-otf="${k}" value="${esc(ofv[k]||'')}" placeholder="IELTS, ijodiy imtihon..."></label>`:`<label class="of">${esc(n)}<select data-otf="${k}"><option value="">Hammasi</option>${opts(k).map(v=>`<option${ofv[k]===v?' selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
+ box.innerHTML=OF.filter(x=>x[2]).map(f).join('')+`<button type="button" class="ofmore" id="otmMore" aria-expanded="${otmMore}">${otmMore?'− Kamroq':'+ Yana '+OF.filter(x=>!x[2]).length+' ta filtr'}</button>`+(otmMore?`<div class="ofx">${OF.filter(x=>!x[2]).map(f).join('')}</div>`:'');
+}
+function otmPass(o){
+ for(const [k,,,t] of OF){const v=ofv[k];if(!v)continue;
+  if(k==='fee'){const mx=+v;if(o.feeMin==null||o.feeMin>mx)return false;continue}
+  const x=ofVal(o,k);if(t==='txt'){if(!String(x||'').toLowerCase().includes(v.toLowerCase()))return false;continue}
+  if(Array.isArray(x)?!x.includes(v):x!==v)return false}
+ return true}
+function renderOtm(){
+ if(!$('otmList'))return;
+ if(!local&&db&&S.otmGot&&S.metaGot&&!S.otm.length)otmSeedDb();
+ const all=otmAll().filter(o=>o.status!=='rejected'),nw=all.filter(o=>o.status==='new');
+ renderOtmF(all);
+ $('otmNewB').style.display=nw.length?'':'none';$('otmNewB').textContent=(otmNew?'Barchasini ko\'rsatish':'Yangi qo\'shilganlar')+' ('+nw.length+')';
+ const q=($('otmQ').value||'').toLowerCase().trim();
+ const L=all.filter(o=>(!otmNew||o.status==='new')&&(!q||(o.n+' '+o.url).toLowerCase().includes(q))&&otmPass(o)).sort((a,b)=>(a.status==='new'?0:1)-(b.status==='new'?0:1)||a.n.localeCompare(b.n,'uz'));
+ const col={Davlat:'#2b50d8',Nodavlat:'#7b3fe4',Xorijiy:'#e0623a'};
+ const fee=o=>o.feeMin!=null?(o.feeMax&&o.feeMax!==o.feeMin?o.feeMin+'–'+o.feeMax:o.feeMin)+' mln so\'m/yil':'';
+ const row=(l,v)=>v&&(!Array.isArray(v)||v.length)?`<div><dt>${l}</dt><dd>${esc(Array.isArray(v)?v.join(', '):v)}</dd></div>`:'';
+ $('otmList').innerHTML=L.length?L.map(o=>{const filled=[o.region,o.dirs&&o.dirs.length,o.levels&&o.levels.length,o.forms&&o.forms.length,o.grant,o.feeMin!=null,o.req,o.diploma].filter(Boolean).length;const u=safeUrl(o.url);
+  return `<div class="otm${o.status==='new'?' nw':''}" style="--c:${col[o.own]||'#1b2a4a'}"><span class="otk">${esc(o.own||'')} · ${esc(o.kind||'')}${o.status==='new'?' · <em>Yangi: tasdiqlash kutilmoqda</em>':''}</span><b>${esc(o.n)}</b>
+  <dl>${row('Hudud',o.region)}${row('Bosh OTM',o.parent)}${row('Hamkor davlat',o.partner)}${row("Yo'nalishlar",(o.dirs||[]).slice(0,6))}${row('Daraja',o.levels)}${row('Shakli',o.forms)}${row('Grant',o.grant)}${row('Kontrakt',fee(o))}${row('Qabul talablari',o.req)}${row("Qo'shma dastur",o.joint)}${row('Diplom',o.diploma)}${row('Litsenziya',o.license)}</dl>
+  ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace('https://',''))} ↗</a>`:''}
+  <small class="otmeta">${filled<4?"Ma'lumot agent tomonidan to'ldirilmoqda":'To\'ldirilgan'}${o.checked?' · tekshirildi '+esc(String(o.checked).slice(0,10)):''}${(o.src||[]).length?' · <a href="'+esc(safeUrl(o.src[0])||'#')+'" target="_blank" rel="noopener">manba</a>':''}</small>
+  ${o.status==='new'?`<div class="otact"><button data-oo="ok" data-id="${esc(o.id)}">Tasdiqlash</button><button data-oo="rej" data-id="${esc(o.id)}">Rad etish</button></div>`:''}</div>`}).join(''):'<p class="empty">Filtrlarga mos OTM topilmadi.</p>';
+ $('otmCount').textContent=L.length+' ta';
+ const m=(S.meta||[]).find(x=>x.id==='otm-scan');$('otmAg').textContent=m?`Agent oxirgi marta ${String(m.at||'').slice(0,16).replace('T',' ')} da ${m.checked||0} ta OTMni tekshirdi${m.note?': '+m.note:''}.`:"Agent hali ishga tushmagan.";
+ otmL=L;
+}
+let otmL=[];
+$('otmF').addEventListener('input',x=>{const k=x.target.dataset.otf;if(!k)return;ofv[k]=x.target.value;renderOtm()});
+$('otmF').addEventListener('click',x=>{if(x.target.id==='otmMore'){otmMore=!otmMore;renderOtm()}});
+$('otmNewB').addEventListener('click',()=>{otmNew=!otmNew;renderOtm()});
+$('otmQ').addEventListener('input',renderOtm);
+$('otmList').addEventListener('click',async x=>{const b=x.target.closest('[data-oo]');if(!b)return;const o=S.otm.find(y=>y.id===b.dataset.id);if(!o)return;b.disabled=true;try{await put('otm',{...o,status:b.dataset.oo==='ok'?'ok':'rejected'});toast(b.dataset.oo==='ok'?"Tasdiqlandi: OTM katalogga qo'shildi.":"Rad etildi: OTM katalogdan olib tashlandi.")}catch(_){b.disabled=false}});
+$('otmCsv').addEventListener('click',async()=>{
+ const dl=await claude.use('downloads');if(!dl){msg($('otmMsg'),"Bu oynada fayl yuklab olish mavjud emas. Sahifani claude.ai'da oching.",1);return}
+ const c=v=>'"'+String(v==null?'':Array.isArray(v)?v.join(', '):v).replace(/"/g,'""')+'"';
+ const head=['№','Universitet nomi','Hudud (viloyat, shahar)','OTM turi','Davlat / nodavlat / xorijiy','Bosh universitet yoki filial','Xorijiy hamkor davlat',"Ta'lim yo'nalishlari",'Bakalavriat / magistratura',"Ta'lim shakli",'Grant imkoniyati',"Kontrakt miqdori (mln so'm/yil)",'Qabul talablari',"Qo'shma ta'lim dasturi",'Diplom turi','Rasmiy veb-sayt','Litsenziya holati','Izoh'];
+ const rows=otmL.map((o,i)=>[i+1,o.n,o.region,o.kind,o.own,o.parent?'Filial ('+o.parent+')':'Bosh universitet',o.partner,o.dirs,o.levels,o.forms,o.grant,o.feeMin!=null?(o.feeMax&&o.feeMax!==o.feeMin?o.feeMin+'–'+o.feeMax:o.feeMin):'',o.req,o.joint,o.diploma,o.url,o.license,[o.note,...(o.src||[])].filter(Boolean).join(' ')]);
+ const csv='﻿'+[head,...rows].map(r=>r.map(c).join(';')).join('\r\n');
+ await dl.save({filename:'otm-katalog.csv',data:new Blob([csv],{type:'text/csv;charset=utf-8'})});msg($('otmMsg'),otmL.length+' ta OTM yuklab olindi.');
+});
+$('otmSrc').innerHTML=OTMSRC.map(([n,d,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('');
+/* ---------- kasbiy yo'nalish ---------- */
+const SUBJ={mat:'Matematika',fiz:'Fizika',kim:'Kimyo',bio:'Biologiya',inf:'Informatika',ing:'Ingliz tili',adab:'Ona tili va adabiyot',tarix:'Tarix va jamiyat',sanat:"San'at va musiqa",jt:'Jismoniy tarbiya'};
+const PDF=' (PDF)';
+const CAR={
+ dev:{n:'Dasturiy injiner',i:'💻',w:{it:3,fan:1},k:{inf:3,mat:2,ing:1},us:132270,g:17,uz:[8,40],wef:"WEF 2025: dasturiy ta'minot va ilova ishlab chiquvchilar eng tez o'sayotgan kasblar qatorida.",
+  uniUz:["Inha universiteti Toshkentda","Muhammad al-Xorazmiy nomidagi TATU","Toshkentdagi Turin politexnika universiteti"],uniInt:["MIT (AQSh)","ETH Zurich (Shveytsariya)","KAIST (Janubiy Koreya)","TU München (Germaniya)"],
+  courses:[["CS50x: Harvard dasturlash asoslari","https://cs50.harvard.edu/x/"],["The Odin Project (web, bepul)","https://www.theodinproject.com/"],["freeCodeCamp","https://www.freecodecamp.org/"]],
+  skills:["Bitta tilni chuqur bilish (Python, JavaScript yoki Java)","Algoritm va ma'lumotlar tuzilmalari","Git, GitHub va jamoaviy ishlash","Web yoki mobil ilova yaratish, test yozish","Texnik ingliz tili"],
+  intl:["GitHub'da ochiq portfolio va real loyihalar","Texnik suhbat: algoritmik masalalar (LeetCode/Codeforces darajasi)","Bulut sertifikatlari (AWS, Google Cloud) ustunlik beradi","IELTS 6.5+ yoki ingliz tilida erkin muloqot"],
+  res:[["Think Python 2e — bepul kitob","https://greenteapress.com/thinkpython2/thinkpython2.pdf",1],["Codeforces masalalari","https://codeforces.com/problemset"],["Pro Git — bepul kitob","https://git-scm.com/book/en/v2"]]},
+ ai:{n:"Sun'iy intellekt va ma'lumotlar mutaxassisi",i:'🤖',w:{it:3,fan:2},k:{mat:3,inf:3,ing:1},us:108020,g:36,uz:[10,45],wef:"WEF 2025: katta ma'lumotlar, AI va mashinali o'qitish mutaxassislari eng tez o'sayotgan kasblar ro'yxatida birinchi o'rinlarda.",
+  uniUz:["Inha universiteti Toshkentda","Muhammad al-Xorazmiy nomidagi TATU","O'zbekiston Milliy universiteti (amaliy matematika)"],uniInt:["Stanford (AQSh)","Carnegie Mellon (AQSh)","Oxford (Buyuk Britaniya)","NUS (Singapur)"],
+  courses:[["Google Machine Learning Crash Course","https://developers.google.com/machine-learning/crash-course"],["fast.ai: Practical Deep Learning","https://course.fast.ai/"],["Kaggle Learn","https://www.kaggle.com/learn"]],
+  skills:["Ehtimollar nazariyasi va statistika","Chiziqli algebra va matematik tahlil","Python: pandas, NumPy, scikit-learn","Mashinali o'qitish modellari va ularni baholash","Ma'lumotlarni vizuallashtirish"],
+  intl:["Kaggle tanlovlari natijalari yoki o'z tadqiqot loyihalari","Matematika va statistika bo'yicha kuchli bakalavr bazasi","Ilmiy maqola o'qish va yozish (ingliz tilida)","Ma'lumotlar bilan ishlash etikasi va maxfiylik qoidalari"],
+  res:[["An Introduction to Statistical Learning — bepul kitob","https://www.statlearning.com/",1],["Mathematics for Machine Learning — bepul kitob","https://mml-book.github.io/book/mml-book.pdf",1],["Khan Academy: statistika","https://www.khanacademy.org/math/statistics-probability"]]},
+ mech:{n:'Muhandis (mexatronika va robototexnika)',i:'⚙️',w:{it:2,fan:2},k:{fiz:3,mat:3,inf:1},us:99510,g:11,uz:[5,15],wef:"WEF 2025: avtomatlashtirish va energetika o'tishi muhandislarga talabni oshiradi.",
+  uniUz:["Toshkentdagi Turin politexnika universiteti","Toshkent davlat texnika universiteti","Inha universiteti Toshkentda"],uniInt:["TU Delft (Niderlandiya)","TU München (Germaniya)","KAIST (Janubiy Koreya)","Georgia Tech (AQSh)"],
+  courses:[["MIT OpenCourseWare: muhandislik","https://ocw.mit.edu/"],["Arduino rasmiy darslari","https://docs.arduino.cc/learn/"],["Autodesk Design Academy (CAD)","https://academy.autodesk.com/"]],
+  skills:["Mexanika va elektrotexnika asoslari","CAD modellashtirish (Fusion 360, SolidWorks)","Mikrokontrollerlar va sensorlar","Python yoki C++ da boshqaruv dasturlari","Loyihani boshqarish va texnik hujjatlar"],
+  intl:["Robototexnika tanlovlari (WRO, FIRST Global) tajribasi","Laboratoriya va amaliyot (internship) tajribasi","Xalqaro muhandislik standartlarini bilish (ISO)","Akkreditatsiyalangan dastur bitiruvchisi bo'lish (ABET, EUR-ACE)"],
+  res:[["OpenStax University Physics — bepul darslik","https://openstax.org/details/books/university-physics-volume-1",1],["MIT OCW: Introduction to Robotics","https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/"],["FIRST Global Challenge","https://first.global/"]]},
+ med:{n:'Shifokor',i:'🩺',w:{fan:3,volontyor:2},k:{bio:3,kim:3,fiz:1,ing:1},us:239200,g:4,uz:[4,20],wef:"Aholining qarishi va sog'liqni saqlash xizmatlariga ehtiyoj tufayli talab barqaror yuqori.",
+  uniUz:["Toshkent tibbiyot akademiyasi","Samarqand davlat tibbiyot universiteti","Toshkent pediatriya tibbiyot instituti"],uniInt:["Karolinska instituti (Shvetsiya)","Charité (Germaniya)","Seul milliy universiteti (Janubiy Koreya)","Johns Hopkins (AQSh)"],
+  courses:[["Khan Academy: Health and Medicine","https://www.khanacademy.org/science/health-and-medicine"],["Coursera: Anatomy (Michigan)","https://www.coursera.org/specializations/anatomy"],["WHO Academy","https://www.who.int/about/who-academy"]],
+  skills:["Biologiya va kimyoni chuqur bilish","Anatomiya va fiziologiya","Bemor bilan muloqot va empatiya","Stressga chidamlilik va mas'uliyat","Lotin tibbiy atamalari va ingliz tili"],
+  intl:["Shifoxonada volontyorlik yoki amaliyot tajribasi","Xorijda ishlash uchun litsenziya imtihonlari (AQShda USMLE, Germaniyada Approbation)","Tibbiy etika va bemor xavfsizligi","Ko'p yillik o'qish: 6 yil asosiy ta'lim va rezidentura"],
+  res:[["OpenStax Anatomy and Physiology 2e — bepul darslik","https://openstax.org/details/books/anatomy-and-physiology-2e",1],["OpenStax Biology 2e — bepul darslik","https://openstax.org/details/books/biology-2e",1],["Ichki fanlar olimpiadalari: IBO","https://www.ibo-info.org/"]]},
+ bio:{n:'Biotexnolog va tadqiqotchi',i:'🧬',w:{fan:3},k:{bio:3,kim:3,mat:1},us:107460,g:9,uz:[4,12],wef:"Sog'liqni saqlash, qishloq xo'jaligi va yashil texnologiyalarda biotexnologiyaga talab o'smoqda.",
+  uniUz:["O'zbekiston Milliy universiteti (biologiya)","Toshkent kimyo-texnologiya instituti","Toshkent tibbiyot akademiyasi"],uniInt:["ETH Zurich (Shveytsariya)","Wageningen (Niderlandiya)","Cambridge (Buyuk Britaniya)","KAIST (Janubiy Koreya)"],
+  courses:[["edX MITx: Introduction to Biology","https://www.edx.org/learn/biology/massachusetts-institute-of-technology-introduction-to-biology-the-secret-of-life"],["Khan Academy: Biology","https://www.khanacademy.org/science/biology"],["Khan Academy: Chemistry","https://www.khanacademy.org/science/chemistry"]],
+  skills:["Molekulyar biologiya va genetika","Laboratoriya texnikasi va xavfsizlik","Statistika va ma'lumotlar tahlili","Ilmiy maqola o'qish va yozish","Bioinformatika asoslari (Python yoki R)"],
+  intl:["Tadqiqot loyihasi yoki ilmiy tanlov natijasi","Laboratoriyada amaliyot tajribasi","Ingliz tilida ilmiy yozuv","Bioetika qoidalarini bilish"],
+  res:[["OpenStax Chemistry 2e — bepul darslik","https://openstax.org/details/books/chemistry-2e",1],["OpenStax Biology 2e — bepul darslik","https://openstax.org/details/books/biology-2e",1],["Rosalind: bioinformatika masalalari","https://rosalind.info/"]]},
+ fin:{n:'Iqtisodchi va moliyachi',i:'📈',w:{fan:2,volontyor:1},k:{mat:3,ing:2,tarix:1},us:99890,g:9,uz:[6,25],wef:"WEF 2025: fintech muhandislari tez o'sayotgan kasblar qatorida; an'anaviy hisobchilik esa avtomatlashmoqda.",
+  uniUz:["Toshkentdagi Westminster xalqaro universiteti","Toshkent davlat iqtisodiyot universiteti","Jahon iqtisodiyoti va diplomatiya universiteti"],uniInt:["LSE (Buyuk Britaniya)","Bocconi (Italiya)","Wharton, Pennsylvania (AQSh)","NUS (Singapur)"],
+  courses:[["CORE Econ: The Economy (bepul)","https://www.core-econ.org/"],["Khan Academy: Economics and Finance","https://www.khanacademy.org/economics-finance-domain"],["Coursera: Financial Markets (Yale)","https://www.coursera.org/learn/financial-markets-global"]],
+  skills:["Mikro va makroiqtisodiyot","Excel va moliyaviy modellashtirish","Statistika va ma'lumotlar tahlili","Biznes ingliz tili va taqdimot","Moliyaviy hisobotlarni o'qish"],
+  intl:["Xalqaro sertifikatlar: CFA, ACCA","Iqtisodiyot olimpiadasi yoki biznes tanlovlari natijasi","Bank yoki kompaniyada amaliyot","Ma'lumotlar bilan ishlash (Python, SQL) ustunlik beradi"],
+  res:[["OpenStax Principles of Economics 3e — bepul darslik","https://openstax.org/details/books/principles-economics-3e",1],["Xalqaro iqtisodiyot olimpiadasi","https://ieo-official.org/"],["CFA Institute talablari","https://www.cfainstitute.org/programs/cfa-program"]]},
+ des:{n:'UX/UI va grafik dizayner',i:'🎨',w:{ijod:3,it:1},k:{sanat:3,inf:1,ing:1},us:92750,g:8,uz:[5,20],wef:"WEF 2025: raqamli interfeys dizayneriga talab o'smoqda, an'anaviy grafik dizayn esa AI ta'sirida pasayayotganlar qatorida. UX va tadqiqotga yo'naling.",
+  uniUz:["Kamoliddin Behzod nomidagi Milliy rassomlik va dizayn instituti","Webster universiteti Toshkentda","Inha universiteti Toshkentda"],uniInt:["University of the Arts London (Buyuk Britaniya)","Parsons (AQSh)","Aalto (Finlyandiya)","Royal College of Art (Buyuk Britaniya)"],
+  courses:[["Google UX Design sertifikati (Coursera)","https://www.coursera.org/professional-certificates/google-ux-design"],["Figma rasmiy darslari","https://help.figma.com/hc/en-us/categories/360002051613"],["Material Design qo'llanmasi","https://m3.material.io/"]],
+  skills:["Kompozitsiya, rang va tipografiya","Figma va prototiplash","Foydalanuvchi tadqiqoti va testlash","Dizayn tizimlari","Ishni taqdim etish va asoslash"],
+  intl:["10–20 ta loyihadan iborat onlayn portfolio (Behance, Dribbble yoki o'z sayti)","Jarayonni ko'rsatish: muammo → tadqiqot → yechim","Ijodiy tanlov diplomlari","Ingliz tilida mijoz bilan ishlash"],
+  res:[["Laws of UX","https://lawsofux.com/"],["UAL: portfolio tayyorlash","https://www.arts.ac.uk/study-at-ual/apply/portfolio-advice"],["Scholastic Art & Writing Awards","https://www.artandwriting.org/"]]},
+ arch:{n:'Arxitektor',i:'🏛️',w:{ijod:2,fan:1,it:1},k:{mat:2,sanat:3,fiz:1},us:93310,g:8,uz:[5,18],wef:"Shaharlar o'sishi va yashil qurilish arxitektorlarga barqaror talab yaratadi.",
+  uniUz:["Toshkent arxitektura-qurilish universiteti","Samarqand davlat arxitektura-qurilish universiteti","Toshkentdagi Turin politexnika universiteti"],uniInt:["TU Delft (Niderlandiya)","ETH Zurich (Shveytsariya)","UCL Bartlett (Buyuk Britaniya)","Politecnico di Milano (Italiya)"],
+  courses:[["MIT OCW: Architecture","https://ocw.mit.edu/search/?d=Architecture"],["Autodesk Design Academy","https://academy.autodesk.com/"],["Blender rasmiy darslari","https://www.blender.org/support/tutorials/"]],
+  skills:["Chizmachilik va qo'lda eskiz","3D modellashtirish (Revit, SketchUp, Blender)","Qurilish konstruksiyalari asoslari","Shaharsozlik va ekologik dizayn","Loyiha taqdimoti"],
+  intl:["Ijodiy portfolio: chizmalar, maketlar, 3D ishlar","5 yillik akkreditatsiyalangan dastur va amaliyot","Xalqaro ishlash uchun litsenziya (masalan, Buyuk Britaniyada ARB)","Barqaror qurilish standartlari (LEED, BREEAM)"],
+  res:[["UIA: Xalqaro arxitektorlar ittifoqi","https://www.uia-architectes.org/en/"],["MIT OCW: Introduction to Design","https://ocw.mit.edu/"],["UAL: portfolio tayyorlash","https://www.arts.ac.uk/study-at-ual/apply/portfolio-advice"]]},
+ jour:{n:'Jurnalist va media mutaxassisi',i:'📰',w:{ijod:3,volontyor:1},k:{adab:3,ing:2,tarix:2},us:57500,g:-4,uz:[4,12],wef:"An'anaviy matbuotda o'rinlar qisqarmoqda; raqamli media, ma'lumotlar jurnalistikasi va kontent strategiyasi esa o'smoqda.",
+  uniUz:["O'zbekiston jurnalistika va ommaviy kommunikatsiyalar universiteti","Webster universiteti Toshkentda","O'zbekiston davlat jahon tillari universiteti"],uniInt:["Columbia Journalism School (AQSh)","Cardiff (Buyuk Britaniya)","Sciences Po (Fransiya)","Missouri School of Journalism (AQSh)"],
+  courses:[["Google News Initiative darslari","https://newsinitiative.withgoogle.com/en-gb/resources/trainings/"],["Coursera: journalism kurslari","https://www.coursera.org/courses?query=journalism"],["Khan Academy: grammatika","https://www.khanacademy.org/humanities/grammar"]],
+  skills:["Aniq va ta'sirli yozish","Faktlarni tekshirish (fact-checking)","Intervyu olish","Video, audio va ijtimoiy tarmoqlar uchun kontent","Media etikasi va huquqi"],
+  intl:["Chop etilgan maqolalar portfoliosi (blog, maktab gazetasi, onlayn nashr)","Ikki va undan ortiq tilni bilish","Raqamli vositalar: ma'lumotlar vizualizatsiyasi","Yozuv tanlovlari natijalari"],
+  res:[["UNESCO: Journalism, Fake News & Disinformation — bepul qo'llanma","https://unesdoc.unesco.org/ark:/48223/pf0000265552",1],["Royal Commonwealth Society yozuv tanlovlari","https://www.royalcwsociety.org/"],["Reuters Institute Digital News Report","https://reutersinstitute.politics.ox.ac.uk/digital-news-report"]]},
+ edu:{n:"O'qituvchi va ta'lim mutaxassisi",i:'📚',w:{volontyor:3,fan:1,ijod:1},k:{adab:2,ing:2,mat:1,bio:1},us:65220,g:1,uz:[3.5,10],wef:"WEF 2025: o'rta maktab o'qituvchilari soni bo'yicha eng ko'p o'sadigan kasblar qatorida. Malakali o'qituvchilarga ehtiyoj katta.",
+  uniUz:["Toshkent davlat pedagogika universiteti","O'zbekiston davlat jahon tillari universiteti","O'zbekiston Milliy universiteti"],uniInt:["Helsinki universiteti (Finlyandiya)","UCL Institute of Education (Buyuk Britaniya)","Harvard Graduate School of Education (AQSh, magistratura)","Melbourne universiteti (Avstraliya)"],
+  courses:[["Coursera: Foundations of Teaching for Learning","https://www.coursera.org/specializations/foundations-teaching"],["Khan Academy: o'qituvchilar uchun","https://www.khanacademy.org/khan-for-educators"],["Cambridge English: TKT","https://www.cambridgeenglish.org/teaching-english/teaching-qualifications/tkt/"]],
+  skills:["Fanni chuqur bilish","Dars rejalash va baholash","Sinfni boshqarish va muloqot","Raqamli ta'lim vositalari","Psixologiya va inklyuziv ta'lim"],
+  intl:["Bolalar bilan ishlash tajribasi (volontyorlik, repetitorlik)","Xalqaro sertifikatlar: CELTA, TKT, IB yoki Cambridge o'qituvchi malakasi","Ingliz tili C1 darajasi (xalqaro maktablar uchun)","Uzluksiz malaka oshirish"],
+  res:[["OECD Learning Compass 2030 — hisobot","https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/OECD_Learning_Compass_2030_concept_note.pdf",1],["UNESCO: AI competency framework for teachers","https://www.unesco.org/en/articles/ai-competency-framework-teachers"],["Khan Academy","https://www.khanacademy.org/"]]},
+ dipl:{n:'Xalqaro munosabatlar va diplomatiya',i:'🌐',w:{volontyor:3,ijod:1,fan:1},k:{ing:3,tarix:3,adab:1},us:132350,g:3,uz:[5,15],wef:"Xalqaro tashkilotlar, eksport va investitsiya sohalari ko'p tilli, tahliliy fikrlaydigan mutaxassislarni talab qiladi.",
+  uniUz:["Jahon iqtisodiyoti va diplomatiya universiteti","O'zbekiston davlat jahon tillari universiteti","Toshkent davlat sharqshunoslik universiteti"],uniInt:["Sciences Po (Fransiya)","LSE (Buyuk Britaniya)","Georgetown, Walsh School (AQSh)","Geneva Graduate Institute (Shveytsariya, magistratura)"],
+  courses:[["Coursera: Global Diplomacy — the UN in the World","https://www.coursera.org/learn/global-diplomacy-un"],["UNITAR onlayn kurslari","https://unitar.org/"],["Model UN qo'llanmasi (UNA-USA)","https://unausa.org/model-un/"]],
+  skills:["Kamida ikki xorijiy til","Tarix, geosiyosat va xalqaro huquq","Muzokara va ommaviy nutq","Tahliliy yozuv va hisobotlar","Madaniyatlararo muloqot"],
+  intl:["Model UN va munozara klublari tajribasi","Xalqaro volontyorlik va yoshlar dasturlari","IELTS 7.0+ va ikkinchi xorijiy til","Xalqaro tashkilotlarda amaliyot (BMT, UNICEF va boshqalar)"],
+  res:[["OpenStax Introduction to Political Science — bepul darslik","https://openstax.org/details/books/introduction-political-science",1],["BMT yoshlar dasturlari","https://www.un.org/youth"],["ITU Youth","https://www.itu.int/en/action/youth/Pages/default.aspx"]]},
+ sportm:{n:'Sport murabbiyi va sport menejeri',i:'🏅',w:{sport:3,volontyor:1},k:{jt:3,bio:2,adab:1},us:44890,g:9,uz:[3,10],wef:"Sog'lom turmush tarzi va sport industriyasi o'sishi murabbiy va sport menejerlariga talabni oshiradi.",
+  uniUz:["O'zbekiston davlat jismoniy tarbiya va sport universiteti","Toshkent davlat pedagogika universiteti","O'zbekiston Milliy universiteti"],uniInt:["Loughborough (Buyuk Britaniya)","Deutsche Sporthochschule Köln (Germaniya)","Ohio State (AQSh)","Tsukuba (Yaponiya)"],
+  courses:[["Coursera: Science of Exercise (Colorado)","https://www.coursera.org/learn/science-of-exercise"],["Khan Academy: inson tanasi","https://www.khanacademy.org/science/biology/human-biology"],["FIFA ta'lim platformasi","https://www.fifatrainingcentre.com/"]],
+  skills:["Sport fiziologiyasi va anatomiya","Mashg'ulot rejalash","Jamoani boshqarish va motivatsiya","Sport menejmenti va marketing","Birinchi tibbiy yordam"],
+  intl:["Rasmiy musobaqa natijalari va sport razryadi","Murabbiylik litsenziyalari (masalan, UEFA, federatsiya sertifikatlari)","Sport stipendiyasi uchun NCAA talablari (AQSh)","Yosh sportchilar bilan ishlash tajribasi"],
+  res:[["WHO: jismoniy faollik bo'yicha tavsiyalar","https://www.who.int/publications/i/item/9789240015128",1],["NCAA Eligibility Center","https://www.eligibilitycenter.org/"],["ISF maktab musobaqalari","https://www.isfsports.org/events"]]}
+};
+const GSKILL=["Tahliliy fikrlash","Moslashuvchanlik va stressga chidamlilik","Yetakchilik va ijtimoiy ta'sir","Ijodiy fikrlash","Motivatsiya va o'zini anglash","Texnologik savodxonlik","AI va katta ma'lumotlar","Qiziquvchanlik va umrbod o'rganish"];
+const GRES=[["WEF Future of Jobs Report 2025","https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf",1],["EU DigComp 2.2: raqamli kompetensiyalar ramkasi","https://publications.jrc.ec.europa.eu/repository/handle/JRC128415",1],["OECD Learning Compass 2030","https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/OECD_Learning_Compass_2030_concept_note.pdf",1],["O*NET: kasblar va ko'nikmalar bazasi","https://www.onetonline.org/"],["ESCO: Yevropa ko'nikmalar va kasblar tasnifi","https://esco.ec.europa.eu/"],["AQSh BLS: Occupational Outlook Handbook","https://www.bls.gov/ooh/"],["Coursera (ko'p kurslar bepul tinglanadi)","https://www.coursera.org/"],["edX","https://www.edx.org/"]];
+let kcar='dev';
+const PTS={registered:.3,participated:1,prize:2,winner:3};
+function kStats(s){const by={};for(const r of S.regs.filter(r=>r.studentId===s.id)){const e=ev(r.eventId);if(!e)continue;const k=catOf(e);if(!k)continue;(by[k]=by[k]||{p:0,list:[]}).p+=PTS[r.status]||0;by[k].list.push({r,e})}return by}
+function kScore(s,c){
+ const by=kStats(s),cs=k=>Math.min(1,((by[k]||{}).p||0)/6);
+ const ws=Object.entries(c.w),act=ws.reduce((a,[k,w])=>a+w*cs(k),0)/ws.reduce((a,[,w])=>a+w,0);
+ const kn=s.know&&Object.keys(s.know).length?s.know:null;
+ const ks=Object.entries(c.k),know=kn?ks.reduce((a,[k,w])=>a+w*((+kn[k]||0)/5),0)/ks.reduce((a,[,w])=>a+w,0):0;
+ const top=ws.sort((a,b)=>b[1]-a[1])[0][0],intr=(s.ints||[]).some(t=>CATMAP[t]&&c.w[CATMAP[t]]>=2)?1:0;
+ const v=kn?.45*act+.45*know+.1*intr:.85*act+.15*intr;
+ return {v:Math.max(2,Math.round(v*100)),act,know,intr,kn:!!kn,by,top};
+}
+function kRank(s){return Object.entries(CAR).map(([id,c])=>({id,c,...kScore(s,c)})).sort((a,b)=>b.v-a.v)}
+function kLevel(v){return v>=70?['Kuchli moslik','#1f9d55']:v>=45?["O'rtacha moslik: rivojlantirish mumkin",'#d98b00']:["Boshlang'ich daraja",'#7a8a83']}
+function renderKChart(){
+ const box=$('kchart');if(!box)return;const s=stu($('pstu').value);
+ if(!s){box.innerHTML='';$('kknow').innerHTML='';return}
+ const kn=s.know||{};
+ $('kknow').innerHTML=Object.entries(SUBJ).map(([k,n])=>`<label>${esc(n)}<select data-kn="${k}">${[0,1,2,3,4,5].map(i=>`<option value="${i}"${(+kn[k]||0)===i?' selected':''}>${i?i+' / 5':'—'}</option>`).join('')}</select></label>`).join('');
+ const rk=kRank(s);let n=rk.filter(x=>x.v>=25).length;n=Math.min(5,Math.max(3,n));
+ const top=rk.slice(0,n),mx=Math.max(...top.map(x=>x.v),1);
+ box.innerHTML=`<div class="kbars">${top.map((x,i)=>`<a class="kbar" href="#k/${x.id}" style="--h:${Math.round(x.v/mx*100)}%;--d:${i*.12}s;--c:${kLevel(x.v)[1]}"><b>${x.v}%</b><span class="kcol"></span><em>${x.c.i}</em><small>${esc(x.c.n)}</small></a>`).join('')}</div>${top[0].kn?'':'<p class="note">Bilim darajasi kiritilmagan: hozircha faqat tanlovlardagi faollik asosida hisoblandi. Aniqroq natija uchun yuqoridagi fanlarni baholang.</p>'}`;
+}
+document.addEventListener('change',async x=>{const k=x.target.dataset&&x.target.dataset.kn;if(!k)return;const s=stu($('pstu').value);if(!s)return;const know={...(s.know||{}),[k]:+x.target.value};try{await put('students',{...s,know})}catch(_){}renderKChart()});
+const fmtUSD=n=>'$'+n.toLocaleString('en-US');
+function salBars(list,val,lab,cur){const mx=Math.max(...list.map(val));return list.slice().sort((a,b)=>val(b)-val(a)).map(([id,c])=>`<div class="ksal${id===cur?' on':''}"><span>${c.i} ${esc(c.n)}</span><i style="width:${Math.round(val([id,c])/mx*100)}%"></i><b>${lab([id,c])}</b></div>`).join('')}
+function demand(g){return g>=15?['Juda yuqori','#1f9d55']:g>=7?['Yuqori','#4c9a2a']:g>=2?['Barqaror','#d98b00']:["Past yoki o'zgaruvchan",'#c0392b']}
+function lnk([t,u,p]){return `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>${p?' <span class="kpdf">PDF</span>':''}</li>`}
+function renderKasb(){
+ if($('v-kasb').hidden)return;
+ const c=CAR[kcar]||CAR.dev,s=stu($('pstu').value)||S.students[0];
+ $('ktitle').textContent=c.i+' '+c.n;
+ $('ktabs').innerHTML=(s?kRank(s):Object.entries(CAR).map(([id,c])=>({id,c,v:0}))).map(x=>`<a href="#k/${x.id}"${x.id===kcar?' aria-current="page"':''}>${x.c.i} ${esc(x.c.n)}${s?` · ${x.v}%`:''}</a>`).join('');
+ let why='<p>O\'quvchi tanlanmagan.</p>';
+ if(s){const r=kScore(s,c),[lv,col]=kLevel(r.v);
+  const cats=Object.entries(c.w).sort((a,b)=>b[1]-a[1]);
+  const evs=cats.flatMap(([k])=>(r.by[k]||{list:[]}).list).slice(0,8);
+  const kn=s.know||{};
+  const gaps=Object.entries(c.k).sort((a,b)=>b[1]-a[1]).map(([k,w])=>{const l=+kn[k]||0;return `<li><b>${esc(SUBJ[k])}</b>: ${l?l+' / 5':'baholanmagan'}${w>=3?' · bu kasb uchun asosiy fan':''}${l<4?` — <span class="kgap">${l?'4–5 gacha ko\'tarish kerak':'darajasini kiriting'}</span>`:' — yaxshi'}</li>`}).join('');
+  why=`<div class="kmeter"><div style="width:${r.v}%;background:${col}"></div></div><p class="klv" style="color:${col}"><b>${esc(s.name)}: ${r.v}% — ${esc(lv)}</b></p>
+  <div class="kparts"><div><span>Tanlovlardagi faollik</span><b>${Math.round(r.act*100)}%</b><small>${cats.map(([k])=>esc(CATS[k].n)).join(', ')} yo'nalishlari hisobga olindi</small></div><div><span>Fanlar bo'yicha bilim</span><b>${r.kn?Math.round(r.know*100)+'%':'—'}</b><small>${r.kn?'Portfolio sahifasida kiritilgan baholar':'Hali kiritilmagan'}</small></div><div><span>Qiziqishlar</span><b>${r.intr?'Mos':'Mos emas'}</b><small>O'quvchi profilidagi qiziqishlar</small></div></div>
+  <h4>Hisobga olingan tanlovlar</h4>${evs.length?`<ul>${evs.map(({r:g,e})=>`<li>${esc(e.title)} — ${esc(({registered:"ro'yxatdan o'tgan",participated:'ishtirok etgan',prize:"sovrinli o'rin",winner:"g'olib"})[g.status]||g.status)}${g.award?' · '+esc(g.award):''}</li>`).join('')}</ul>`:'<p>Bu kasbga mos yo\'nalishlarda hali natija yo\'q.</p>'}
+  <h4>Fanlar bo'yicha holat</h4><ul>${gaps}</ul>`}
+ $('kwhy').innerHTML=why;
+ const cats=Object.entries(c.w).sort((a,b)=>b[1]-a[1]).map(([k])=>k);
+ $('kmap').innerHTML=`<ol class="kroad">
+  <li><b>Hozir: maktabda (9–11-sinf)</b><p>Asosiy fanlar: ${Object.entries(c.k).filter(([,w])=>w>=2).map(([k])=>esc(SUBJ[k])).join(', ')}. Mos tanlovlar: ${cats.map(k=>`<a href="#y/${k}">${esc(CATS[k].n)}</a>`).join(', ')}.</p></li>
+  <li><b>Onlayn kurslar</b><ul>${c.courses.map(lnk).join('')}</ul></li>
+  <li><b>Universitet</b><div class="kuni"><div><small>O'zbekistonda</small><ul>${c.uniUz.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><small>Xorijda</small><ul>${c.uniInt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></li>
+  <li><b>Kasbiy ko'nikmalar</b><ul>${c.skills.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>
+  <li><b>Amaliyot va birinchi ish</b><p>Universitetning 2–3-kursidan amaliyot (internship) toping, loyihalaringizni portfolioga qo'shing va kasbiy hamjamiyatlarga qo'shiling.</p></li></ol>`;
+ const all=Object.entries(CAR);
+ $('ksal').innerHTML=`<div class="kcols"><div><h4>Xalqaro (AQSh, yillik median)</h4>${salBars(all,([,x])=>x.us,([,x])=>fmtUSD(x.us)+(x===CAR.med?'+':''),kcar)}<p class="note">Manba: AQSh Mehnat statistikasi byurosi (BLS), 2023-yil medianasi; diplomatiya uchun siyosatshunoslar, shifokorlar uchun eng past chegara olingan. Boshqa davlatlarda maosh boshqacha bo'ladi.</p></div><div><h4>O'zbekistonda (oylik, mln so'm)</h4>${salBars(all,([,x])=>(x.uz[0]+x.uz[1])/2,([,x])=>x.uz[0]+'–'+x.uz[1],kcar)}<p class="note">Taxminiy oraliq: tajriba va kompaniyaga qarab keskin farq qiladi. Joriy maoshlarni hh.uz va IT Park e'lonlarida tekshiring.</p></div></div>`;
+ const [dl,dc]=demand(c.g);
+ $('kdem').innerHTML=`<div class="kdem"><b style="background:${dc}">${esc(dl)}</b><span>AQShda 2023–2033 yillarda o'sish prognozi: <b>${c.g>0?'+':''}${c.g}%</b> (BLS)</span></div><p>${esc(c.wef)}</p><div class="kcols"><div><h4>Xalqaro talablar</h4><ul>${c.intl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>O'zlashtirish uchun manbalar</h4><ul>${c.res.map(lnk).join('')}</ul></div></div>`;
+ $('kglob').innerHTML=`<p>Jahon iqtisodiy forumi (WEF) 2030-yilgacha eng muhim deb hisoblagan ko'nikmalar:</p><div class="kchips">${GSKILL.map(x=>`<span>${esc(x)}</span>`).join('')}</div><h4>Onlayn va PDF manbalar</h4><ul>${GRES.map(lnk).join('')}</ul>`;
+}
+
+/* ---------- tavsiyalar ---------- */
+const TV={
+ fan:{why:"Olimpiada medali fanni chuqur bilishingizni eng ishonchli ko'rsatadi. O'zbekistonda bu to'g'ridan-to'g'ri imtiyoz beradi, xorijda esa kuchli universitetlar arizasida alohida qayd etiladi.",
+  steps:["Maktab → tuman → viloyat → respublika bosqichlarida qatnashing. Har bosqich diplomini saqlang.","Respublika va xalqaro olimpiada g'oliblari uchun OTMga kirish imtiyozlari har yili uzbmb.uz da e'lon qilinadi: shartlarni o'sha yerda tekshiring.","Xorijiy arizada (Common App va boshqalar) mukofotni bosqichi va natijasi bilan yozing: masalan, \"Respublika fan olimpiadasi, fizika, 2-o'rin (milliy bosqich)\".","Olimpiada fanini kelajakdagi yo'nalishingiz bilan bog'lang: fizika → muhandislik, biologiya → tibbiyot, matematika → IT va iqtisod."],
+  ex:[["Xalqaro olimpiadalar (IMO, IPhO, IChO, IBO, IOI) medallari dunyoning top universitetlarida eng kuchli akademik yutuqlardan biri hisoblanadi.","https://www.imo-official.org/"],["O'zbekistonda OTMga qabul va imtiyozlar bo'yicha rasmiy ma'lumot: Bilim va malakalarni baholash agentligi.","https://uzbmb.uz/"]],
+  job:"Qaysi kasblar uchun muhim: muhandislik, tibbiyot, IT, iqtisod, ilmiy tadqiqot."},
+ it:{why:"Dasturlash va robototexnikada natija ochiq va o'lchanadigan bo'ladi: reyting, kod, loyiha. Universitetlar ham, IT kompaniyalar ham buni bevosita tekshira oladi.",
+  steps:["Codeforces'da muntazam qatnashing. Reytingingiz o'sishi o'zi tayyor ko'rsatkich: profil havolasini portfolioga qo'shing.","Hakaton va robototexnika (WRO, FIRST Global) loyihalarini GitHub'ga joylang, README'da o'z hissangizni yozing.","Xorij uchun: arizadagi Activities bo'limida loyihani raqamlar bilan tasvirlang (jamoa, natija, foydalanuvchilar soni).","Ba'zi texnik universitetlar olimpiada va IT tanlovlari g'oliblariga imtiyozli qabul va grant beradi. Masalan, Innopolis universiteti (Rossiya)."],
+  ex:[["FIRST Global Challenge: har davlatdan bitta milliy jamoa qatnashadi. Bu xalqaro miqyosdagi jamoaviy muhandislik tajribasi.","https://first.global/"],["Innopolis universiteti olimpiada g'oliblari uchun imtiyozli qabul va grantlar haqida.","https://innopolis.university/"]],
+  job:"Qaysi kasblar uchun muhim: dasturiy injiniring, sun'iy intellekt, robototexnika, kiberxavfsizlik."},
+ volontyor:{why:"Xorijiy universitetlar faqat baholarga emas, shaxsga ham qaraydi: tashabbus, yetakchilik va jamiyatga foyda. Uzoq muddatli volontyorlik buni eng yaxshi ko'rsatadi va grant hamda stipendiya arizalarida ham so'raladi.",
+  steps:["Bitta yo'nalishni tanlab, kamida 6–12 oy davom ettiring. Uzoq muddatli faollik bir martalik aksiyalardan qadrliroq.","Soatlarni va natijani yozib boring: \"120 soat, 40 bolaga ingliz tili darsi, 3 ta mahallada kutubxona\".","Koordinatordan tavsiyanoma yoki rasmiy ma'lumotnoma oling: u arizadagi tavsiyanoma bo'lib xizmat qiladi.","Bu tajribani motivatsion xat yoki esseda hikoya qiling: muammo → qilgan ishingiz → natija → nimani o'rgandingiz.","Imkon bo'lsa o'z loyihangizni boshlang: yetakchi sifatida ishtirok oddiy ishtirokdan kuchliroq."],
+  ex:[["Harvard, Yale, Princeton, MIT va Amherst xalqaro abituriyentlarni moliyaviy holatiga qaramay ko'rib chiqadi va qabul qilinganlarning ehtiyojini 100% grant bilan qoplaydi. Qabulda faollik, jumladan volontyorlik, katta rol o'ynaydi.","https://college.harvard.edu/financial-aid"],["Türkiye Bursları (Turkiya hukumati to'liq stipendiyasi) arizasida ijtimoiy va ko'ngillilik faoliyati so'raladi va baholanadi.","https://www.turkiyeburslari.gov.tr/"],["UWC kollejlari tanlovida jamiyatga xizmat muhim mezon. UWC bitiruvchilari Davis UWC Scholars dasturi orqali AQShning hamkor universitetlarida grant oladi.","https://www.davisuwcscholars.org/"]],
+  job:"Qaysi kasblar uchun muhim: xalqaro munosabatlar, pedagogika, ijtimoiy fanlar, tibbiyot, menejment."},
+ sport:{why:"Sport intizom, jamoaviy ishlash va yetakchilikni ko'rsatadi. AQShda yuqori natijali sportchilar universitet jamoasiga taklif qilinib, sport stipendiyasi olishi mumkin.",
+  steps:["Rasmiy musobaqalar natijalarini (bayonnoma, diplom, reyting) yig'ing. Sport razryadi yoki unvoningiz bo'lsa, hujjatini portfolioga qo'shing.","Musobaqa va mashg'ulot videolarini tayyorlang: murabbiylar sportchini birinchi navbatda video orqali ko'radi.","AQSh uchun: NCAA talablari va Eligibility Center'da ro'yxatdan o'tishni 10–11-sinfdan boshlang.","Sport kapitanligi yoki yosh sportchilarni murabbiylik qilish yetakchilik misoli sifatida arizada yaxshi ko'rinadi."],
+  ex:[["NCAA Eligibility Center: xalqaro sportchilar AQSh universitetlarida o'qish va sport stipendiyasi olish uchun shu yerda ro'yxatdan o'tadi.","https://www.eligibilitycenter.org/"],["ISF jahon maktab chempionatlari: maktab o'quvchilari uchun xalqaro darajadagi rasmiy natija.","https://www.isfsports.org/events"]],
+  job:"Qaysi kasblar uchun muhim: sport menejmenti, jismoniy tarbiya, sport tibbiyoti, reabilitatsiya."},
+ ijod:{why:"San'at, musiqa va teatr yo'nalishlarida qabul asosan portfolio va tinglov orqali bo'ladi. Tanlov diplomlari ishingiz professional baholanganini isbotlaydi. Yozuv tanlovlari esa har qanday yo'nalishdagi arizaning esse qismini kuchaytiradi.",
+  steps:["Rasm/dizayn: eng yaxshi 10–20 ishdan iborat raqamli portfolio tuzing (jarayon eskizlari ham kerak).","Musiqa: konservatoriyalar odatda dastlabki video yozuv (prescreening), keyin tinglov talab qiladi. Tanlov laureatligi bunda katta ustunlik beradi.","She'r va hikoya: tanlovga yuborgan matnlaringizni saqlang. Ular ijodiy yozuv yo'nalishi uchun namuna (writing sample) bo'la oladi.","Teatr: sahnadagi rollar ro'yxati va spektakl videosi tayyorlang."],
+  ex:[["University of the Arts London kabi san'at universitetlari qabulda portfolio talab qiladi. Uni tayyorlash bo'yicha rasmiy yo'riqnoma bor.","https://www.arts.ac.uk/study-at-ual/apply/portfolio-advice"],["The Royal Commonwealth Society yoshlar yozuv tanlovlari: xalqaro miqyosda tan olingan yozuv natijasi.","https://www.royalcwsociety.org/"]],
+  job:"Qaysi kasblar uchun muhim: dizayn, arxitektura, jurnalistika, musiqa, kino va teatr, marketing."}
+};
+function renderTavsiya(){
+ if(!$('tvgrid'))return;
+ if(!$('tvgrid').dataset.done){
+  $('tvgrid').innerHTML=Object.keys(CATS).map(k=>{const c=CATS[k],t=TV[k];return `<article class="tvc" style="--c:${c.c}"><h3>${esc(c.n)}</h3><p class="why">${esc(t.why)}</p><h4>Ishlaydigan amaliyot</h4><ol>${t.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h4>Real misollar</h4>${t.ex.map(([x,u])=>`<div class="ex">${esc(x)}<br><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//,''))}</a></div>`).join('')}<p class="job">${esc(t.job)}</p></article>`}).join('');
+  $('tvgrid').dataset.done=1;
+ }
+ const s=stu($('pstu').value);
+ if(!s){$('tvme').innerHTML='<p>O\'quvchi tanlang: uning yutuqlari asosida shaxsiy tavsiya chiqadi.</p>';return}
+ const a=achOf(s.id),cnt={},win={};
+ for(const {r,e} of a){const k=catOf(e);if(!k)continue;cnt[k]=(cnt[k]||0)+1;if(r.status==='winner'||r.status==='prize')win[k]=(win[k]||0)+1}
+ const ks=Object.keys(CATS),has=ks.filter(k=>cnt[k]),miss=ks.filter(k=>!cnt[k]);
+ const top=has.sort((x,y)=>(win[y]||0)-(win[x]||0)||cnt[y]-cnt[x])[0];
+ const tips=[];
+ if(top)tips.push(`Eng kuchli yo'nalishingiz: <b>${esc(CATS[top].n)}</b> (${cnt[top]} ta ishtirok, ${win[top]||0} ta sovrin). Arizada shuni asosiy yutuq qilib ko'rsating va shu sohaga mos mutaxassislikni tanlang. ${esc(TV[top].job)}`);
+ else tips.push('Hali portfolioda natija yo\'q. Avval o\'zingizga yoqqan bitta yo\'nalishdan boshlang va yil davomida kamida 2–3 ta tanlovda qatnashing.');
+ if(!cnt.volontyor)tips.push('Volontyorlik yo\'q. Xorijiy universitet va stipendiya arizalarida bu ko\'pincha so\'raladi: 6–12 oylik muntazam loyiha boshlang va soatlarini yozib boring.');
+ if(top&&!win[top])tips.push('Hozircha sovrin yo\'q. Keyingi bosqich (viloyat yoki respublika) yoki xalqaro onlayn tanlovni maqsad qiling.');
+ if(has.length>=1&&miss.length>=3)tips.push(`Qo'shimcha yo'nalish arizangizni boyitadi: ${miss.filter(k=>k!=='volontyor').slice(0,2).map(k=>esc(CATS[k].n)).join(' yoki ')} bo'yicha bitta faollik qo'shing.`);
+ tips.push('Har bir yutuq uchun diplom, havola va sanani saqlang: PDF portfolio aynan shu ma\'lumotlardan tuziladi.');
+ $('tvme').innerHTML=`<h3>${esc(s.name)} uchun shaxsiy tavsiya</h3><div class="tvbars">${ks.map(k=>`<span style="background:${CATS[k].c};opacity:${cnt[k]?1:.35}">${esc(CATS[k].n)}: ${cnt[k]||0}</span>`).join('')}</div><ul>${tips.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+function renderPortfolio(){
+ const cur=$('pstu').value;
+ $('pstu').innerHTML=S.students.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+ if(cur&&stu(cur))$('pstu').value=cur;
+ $('sheet').innerHTML=sheetHtml($('pstu').value,'uz');
+ renderTavsiya();renderKChart();
+}
+$('pstu').addEventListener('change',renderPortfolio);
+const trCache={};
+async function translate(sid,lang){
+ if(lang==='uz'||!sample)return null;
+ const a=achOf(sid),key=lang+':'+a.map(x=>x.e.id+x.r.award).join('|');
+ if(trCache[key])return trCache[key];
+ const items=a.map(({r,e})=>({id:e.id,title:e.title,award:r.award||''}));
+ if(!items.length)return null;
+ const out=await sample.json(`Translate the "title" and "award" fields of each item from Uzbek into ${({en:'English',ru:'Russian',de:'German',ko:'Korean',ar:'Arabic'})[lang]}. Keep ids. Keep proper names recognisable. Return only a JSON array of {"id","title","award"}.\n${JSON.stringify(items)}`,{modelTier:'quick'});
+ const m={};for(const x of out||[])if(x&&x.id)m[x.id]={title:String(x.title||''),award:String(x.award||'')};
+ return trCache[key]=m;
+}
+function loadLib(){return window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+$('pdfbtn').addEventListener('click',async()=>{
+ const sid=$('pstu').value,lang=$('plang').value,b=$('pdfbtn'),s=stu(sid);if(!s)return;
+ b.disabled=true;
+ try{
+  const dl=await claude.use('downloads');
+  if(!dl){msg($('pmsg'),"Bu oynada fayl yuklab olish mavjud emas. Sahifani claude.ai'da oching.",1);return}
+  msg($('pmsg'),'Tarjima qilinmoqda…');
+  let tr=null;try{tr=await translate(sid,lang)}catch(_){msg($('pmsg'),'Tarjima ishlamadi, asl nomlar bilan tayyorlanmoqda…')}
+  msg($('pmsg'),'PDF tayyorlanmoqda…');
+  await loadLib();
+  const el=$('pdfSheet');el.dir=lang==='ar'?'rtl':'ltr';el.lang=lang;el.innerHTML=`<div class="sheet" style="border:0;padding:0">${sheetHtml(sid,lang,tr)}</div>`;
+  await document.fonts.ready;
+  const blob=await html2pdf().set({margin:0,filename:'p.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'px',format:[794,1123],hotfixes:['px_scaling']},pagebreak:{mode:['css','legacy'],avoid:'.ach div'}}).from(el).outputPdf('blob');
+  await dl.save({filename:`portfolio-${s.name.replace(/[^\p{L}\p{N}]+/gu,'-')}-${lang}.pdf`,data:blob});
+  msg($('pmsg'),'PDF saqlandi.');
+ }catch(err){msg($('pmsg'),err&&err.code==='declined'?'Yuklab olish bekor qilindi.':"PDF tayyorlab bo'lmadi. Qayta urinib ko'ring.",1)}
+ finally{b.disabled=false}
+});
+
+/* ---------- finder ---------- */
+let ff='new';
+const tsU=t=>{if(!t)return'';const d=new Date(t);return isNaN(d)?String(t):d.getDate()+'-'+MON[d.getMonth()].toLowerCase()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const SST={ok:['tag ok','Kuzatilmoqda'],blocked:['tag warn','Ruxsat kerak'],error:['tag wait','Ochilmadi'],new:['tag wait','Navbatda']};
+function renderFinder(){
+ const nw=S.finds.filter(f=>(f.status||'new')==='new').length;
+ $('navf').textContent=nw?`Izlovchi (${nw})`:'Izlovchi';
+ const m=S.meta.find(x=>x.id==='scan');
+ $('scanInfo').textContent=m?`Oxirgi tekshiruv: ${tsU(m.at)} · ${m.checked||0} sayt ko'rildi · ${m.newCount||0} yangi tadbir${m.note?' · '+m.note:''}`:"Agent hali birinchi tekshiruvni o'tkazmagan.";
+ document.querySelectorAll('[data-ff]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ff===ff));
+ const list=S.finds.filter(f=>(f.status||'new')===ff).sort((a,b)=>(a.deadline||'9999')<(b.deadline||'9999')?-1:1);
+ $('flist').innerHTML=list.length?list.map(f=>{const u=safeUrl(f.url),site=S.sites.find(s=>s.id===f.siteId);
+  return `<article class="fd" style="--t:${tcol(f.type)}" data-f="${esc(f.id)}"><div>${ttag(f.type)}</div><h4>${esc(f.title)}</h4>
+  ${f.summary?`<div>${esc(f.summary)}</div>`:''}
+  <div class="meta">${f.deadline?`<span>Muddat: <b>${esc(fmtU(f.deadline))} ${esc(f.deadline.slice(0,4))}</b></span>`:''}${f.start?`<span>Sana: <b>${esc(fmtU(f.start))}</b></span>`:''}${f.audience?`<span>Kimlar uchun: <b>${esc(f.audience)}</b></span>`:''}${f.prize?`<span>Foyda: <b>${esc(f.prize)}</b></span>`:''}</div>
+  <div class="note">Topildi: ${esc(tsU(f.foundAt))}${site?' · '+esc(site.name||site.url):''}</div>
+  <div class="row">${ff==='new'?`<button class="pri" data-fa="take">Tadbirga aylantirish</button><button data-fa="rej">Rad etish</button>`:''}${ff==='rejected'?`<button data-fa="back">Qaytarish</button>`:''}${f.eventId&&ev(f.eventId)?`<button data-open="${esc(f.eventId)}">Tadbirni ochish</button>`:''}${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Manbani ochish</a>`:''}</div></article>`}).join(''):`<p class="empty">${ff==='new'?"Yangi topilma yo'q. Agent keyingi tekshiruvda saytlarni yana ko'rib chiqadi.":"Bu yerda hozircha hech narsa yo'q."}</p>`;
+ $('sites').innerHTML=S.sites.length?S.sites.map(s=>{const st=SST[s.status||'new']||SST.new,u=safeUrl(s.url);
+  return `<div class="site" data-w="${esc(s.id)}"><div><b>${esc(s.name||s.url)}</b> <span class="tag ${s.agent==='opps'?'tt':'ok'}" style="--t:#0a6c8f">${s.agent==='opps'?'Imkoniyat':'Tadbir'}</span>${CATS[s.cat]?` <span class="tag tt" style="--t:${CATS[s.cat].c}">${esc(CATS[s.cat].n)}</span>`:''}<br>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:esc(s.url)}</div><button data-wdel aria-label="Saytni o'chirish">✕</button><span class="note"><span class="${st[0]}">${st[1]}</span>${s.lastChecked?' · '+esc(tsU(s.lastChecked)):''}${s.lastFound!=null?' · '+esc(s.lastFound)+' ta yangi':''}${s.note?' · '+esc(s.note):''}</span></div>`}).join(''):'<p class="empty">Saytlar ro\'yxati bo\'sh.</p>';
+}
+document.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{ff=b.dataset.ff;renderFinder()});
+$('flist').addEventListener('click',async x=>{
+ const b=x.target.closest('[data-fa]');if(!b)return;const f=S.finds.find(y=>y.id===b.closest('[data-f]').dataset.f);if(!f)return;
+ if(b.dataset.fa==='rej'){try{await put('finds',{...f,status:'rejected'});toast("Rad etildi: \"Rad etilgan\" bo'limiga o'tdi.")}catch(_){}}
+ else if(b.dataset.fa==='back'){try{await put('finds',{...f,status:'new'});toast("\"Yangi\" bo'limiga qaytarildi.")}catch(_){}}
+ else{
+  pendingFind=f.id;$('aform').reset();$('eform').reset();$('eauto').checked=true;
+  $('aurl').value=safeUrl(f.url);$('atext').value=[f.title,f.summary,f.audience&&('Kimlar uchun: '+f.audience),f.prize&&('Sovrin: '+f.prize),f.deadline&&('Muddat: '+f.deadline),f.details].filter(Boolean).join('\n');
+  $('etitle').value=f.title||'';$('etype').value=TYPES[f.type]?f.type:'contest';setCat(f.cat,$('etype').value,f.sub);$('edl').value=f.deadline||'';$('estart').value=f.start||f.deadline||'';$('eend').value=f.end||'';$('ereg').value=safeUrl(f.url);$('eprize').value=f.prize||'';$('epost').value=f.summary||'';
+  msg($('amsg'),"Agent topgan ma'lumotlar qo'yildi. To'liq post uchun \"O'rganib, post tayyorlash\" tugmasini bosing yoki matnni tahrirlab saqlang.");
+  location.hash='tadbir-qoshish';
+ }
+});
+$('sites').addEventListener('click',async x=>{
+ const b=x.target.closest('[data-wdel]');if(!b)return;
+ if(b.dataset.sure)await del('sites',b.closest('[data-w]').dataset.w);else{b.dataset.sure=1;b.textContent="O'chirilsinmi?"}
+});
+$('siteForm').addEventListener('submit',async f=>{
+ f.preventDefault();const u=safeUrl($('siteUrl').value.trim());
+ if(!u){msg($('siteMsg'),"Manzil https:// bilan boshlanishi kerak.",1);return}
+ if(S.sites.some(s=>s.url===u)){msg($('siteMsg'),"Bu sayt ro'yxatda bor.",1);return}
+ try{await put('sites',{id:nid('w'),url:u,name:$('siteName').value.trim(),status:'new',added:TODAY,agent:$('siteAgent').value,cat:$('siteCat').value});msg($('siteMsg'),"Qo'shildi. Agent keyingi tekshiruvda ko'rib chiqadi.");f.target.reset()}catch(_){msg($('siteMsg'),"Saqlab bo'lmadi.",1)}
+});
+
+const TOP=[[1,"Massachusetts Institute of Technology (MIT)","AQSH"],[2,"Imperial College London","Buyuk Britaniya"],[2,"Stanford University","AQSH"],[4,"University of Oxford","Buyuk Britaniya"],[5,"Harvard University","AQSH"],[6,"University of Cambridge","Buyuk Britaniya"],[7,"California Institute of Technology (Caltech)","AQSH"],[8,"UCL (University College London)","Buyuk Britaniya"],[8,"ETH Zurich","Shveytsariya"],[10,"National University of Singapore (NUS)","Singapur"],[11,"University of Hong Kong (HKU)","Gonkong"],[12,"Nanyang Technological University (NTU)","Singapur"],[13,"Peking University","Xitoy"],[14,"Tsinghua University, Beijing","Xitoy"],[15,"University of Pennsylvania","AQSH"],[16,"Cornell University","AQSH"],[16,"Yale University","AQSH"],[18,"Chinese University of Hong Kong (CUHK)","Gonkong"],[19,"University of New South Wales (UNSW)","Avstraliya"],[20,"University of California, Berkeley","AQSH"],[20,"Johns Hopkins University","AQSH"],[22,"University of Melbourne","Avstraliya"],[22,"EPFL (École Polytechnique Fédérale de Lausanne)","Shveytsariya"],[24,"University of Chicago","AQSH"],[25,"Technical University of Munich (TUM)","Germaniya"],[26,"Fudan University","Xitoy"],[27,"Princeton University","AQSH"],[28,"University of Sydney","Avstraliya"],[29,"Australian National University (ANU)","Avstraliya"],[30,"McGill University","Kanada"],[31,"Monash University","Avstraliya"],[32,"University of Toronto","Kanada"],[33,"Hong Kong University of Science and Technology (HKUST)","Gonkong"],[34,"PSL University (Paris Sciences et Lettres)","Fransiya"],[35,"University of Edinburgh","Buyuk Britaniya"],[36,"Shanghai Jiao Tong University","Xitoy"],[37,"King's College London","Buyuk Britaniya"],[38,"Seoul National University","Janubiy Koreya"],[39,"University of Tokyo","Yaponiya"],[40,"University of Queensland","Avstraliya"],[40,"University of Manchester","Buyuk Britaniya"],[42,"Yonsei University","Janubiy Koreya"],[43,"Columbia University","AQSH"],[43,"Institut Polytechnique de Paris","Fransiya"],[45,"University of British Columbia","Kanada"],[45,"Northwestern University, Evanston","AQSH"],[47,"Zhejiang University","Xitoy"],[48,"Delft University of Technology (TU Delft)","Niderlandiya"],[49,"University of California, Los Angeles (UCLA)","AQSH"],[50,"Hong Kong Polytechnic University","Gonkong"],[51,"University of Michigan, Ann Arbor","AQSH"],[52,"City University of Hong Kong","Gonkong"],[52,"Korea University","Janubiy Koreya"],[54,"National Taiwan University","Tayvan"],[55,"Carnegie Mellon University","AQSH"],[56,"Universiti Malaya","Malayziya"],[57,"University of Bristol","Buyuk Britaniya"],[58,"New York University (NYU)","AQSH"],[59,"KU Leuven (Flemish)","Belgiya"],[60,"University of Amsterdam","Niderlandiya"],[61,"LMU Munich","Germaniya"],[62,"London School of Economics and Political Science (LSE)","Buyuk Britaniya"],[63,"King Fahd University of Petroleum and Minerals (KFUPM)","Saudiya Arabistoni"],[64,"Kyoto University","Yaponiya"],[65,"Korea Advanced Institute of Science and Technology (KAIST)","Janubiy Koreya"],[66,"Brown University","AQSH"],[67,"University of Auckland","Yangi Zelandiya"],[68,"University of Birmingham","Buyuk Britaniya"],[68,"University of Warwick","Buyuk Britaniya"],[70,"Duke University","AQSH"],[71,"Lund University","Shvetsiya"],[72,"University of Texas at Austin","AQSH"],[73,"Sorbonne University","Fransiya"],[74,"University of Illinois Urbana-Champaign","AQSH"],[75,"Trinity College Dublin","Irlandiya"],[76,"Université Paris-Saclay","Fransiya"],[77,"University of Leeds","Buyuk Britaniya"],[77,"University of Western Australia","Avstraliya"],[79,"University of Adelaide","Avstraliya"],[80,"University of Glasgow","Buyuk Britaniya"],[81,"University of California, San Diego","AQSH"],[82,"KTH Royal Institute of Technology","Shvetsiya"],[82,"University of Sheffield","Buyuk Britaniya"],[84,"University of Buenos Aires","Argentina"],[85,"Durham University","Buyuk Britaniya"],[86,"Heidelberg University","Germaniya"],[87,"Uppsala University","Shvetsiya"],[87,"University of Technology Sydney","Avstraliya"],[87,"Politecnico di Milano","Italiya"],[90,"Nanjing University","Xitoy"],[90,"University of Copenhagen","Daniya"],[92,"University of Washington, Seattle","AQSH"],[92,"Pennsylvania State University, University Park","AQSH"],[94,"Boston University","AQSH"],[95,"Osaka University","Yaponiya"],[96,"University of Alberta","Kanada"],[97,"Institute of Science Tokyo","Yaponiya"],[97,"University of Nottingham","Buyuk Britaniya"],[98,"Free University of Berlin","Germaniya"],[98,"University of Zurich","Shveytsariya"],[100,"Purdue University, West Lafayette","AQSH"],[100,"University College Dublin","Irlandiya"]];
+const CR={
+ 'AQSH':{dl:'1-noyabr (erta), 1–15-yanvar (asosiy)',lang:'IELTS 7.0+ / TOEFL 100+',how:'Common App yoki Coalition; har bir universitet qo\'shimcha esse so\'raydi',docs:'9–11-sinf transkripti, attestat, SAT/ACT (MIT, Harvard, Yale va boshqalar yana talab qiladi), 2–3 tavsiyanoma, asosiy esse, faoliyatlar ro\'yxati',money:'Ko\'p top universitetlar xalqaro talabalarga ehtiyojga qarab yordam beradi: CSS Profile to\'ldiriladi',note:'Viza: F-1 (I-20 hujjati, SEVIS to\'lovi).'},
+ 'Buyuk Britaniya':{dl:'15-oktabr (Oxford, Cambridge, tibbiyot), yanvar o\'rtasi (boshqalar)',lang:'IELTS 6.5–7.5',how:'UCAS orqali, 5 tagacha universitet',docs:'O\'zbek attestati ko\'pincha yetarli emas: foundation yili, A-level, IB yoki AP talab qilinadi; shaxsiy bayonot, tavsiyanoma; ba\'zi yo\'nalishlarda qo\'shimcha imtihon (TMUA, LNAT, UCAT)',money:'Stipendiyalar cheklangan; universitet grantlari va tashqi jamg\'armalarni alohida izlang',note:'Viza: Student visa (CAS, IHS sog\'liq to\'lovi).'},
+ 'Shveytsariya':{dl:'Aprel oxirigacha (ETH, EPFL; universitet saytidan tekshiring)',lang:'Bakalavr nemis yoki fransuz tilida: C1 daraja',how:'To\'g\'ridan-to\'g\'ri universitet portali',docs:'O\'zbek attestati bilan ko\'pincha keng qamrovli kirish imtihoni talab qilinadi',money:'O\'qish narxi past (semestriga ~730 CHF), yashash qimmat',note:'Magistraturada ingliz tilidagi dasturlar ko\'p.'},
+ 'Singapur':{dl:'Oktabr – fevral/mart (xalqaro hujjatlar)',lang:'IELTS 6.5+ / TOEFL 92+',how:'NUS va NTU onlayn portallari',docs:'A-level, IB yoki SAT + AP natijalari; ba\'zan suhbat',money:'Tuition Grant (bitirgach Singapurda 3 yil ishlash sharti bilan), universitet stipendiyalari',note:'Viza: Student\'s Pass.'},
+ 'Xitoy':{dl:'Yanvar – may; CSC stipendiyasi: dekabr – mart',lang:'Xitoy tilidagi dasturlar: HSK 4–5; inglizcha: IELTS 6.0+',how:'Universitet portali, CSC (campuschina.org)',docs:'Attestat va transkript (notarial tarjima), tibbiy ko\'rik, tavsiyanoma, o\'qish rejasi',money:'CSC to\'liq stipendiyasi: o\'qish, yotoqxona va oylik nafaqa',note:'Viza: X1.'},
+ 'Gonkong':{dl:'Sentabr – yanvar',lang:'IELTS 6.0–6.5',how:'HKU, CUHK, HKUST, PolyU, CityU portallari',docs:'SAT/ACT, A-level yoki IB; attestat transkripti; ba\'zan suhbat',money:'Universitetlarning kirish stipendiyalari (to\'liq yoki qisman)',note:'Viza: Student visa (universitet orqali).'},
+ 'Tayvan':{dl:'Fevral – mart (kuzgi qabul)',lang:'Inglizcha dasturlar: IELTS 5.5–6.5; xitoycha: TOCFL',how:'Universitet portali',docs:'Attestat, transkript, moliyaviy hujjat, tavsiyanoma',money:'Taiwan Scholarship, universitet grantlari',note:''},
+ 'Avstraliya':{dl:'Yil davomida; asosiy kirish fevral va iyul',lang:'IELTS 6.5 (har bir bo\'lim 6.0+)',how:'Universitet portali yoki rasmiy agent',docs:'O\'zbek attestati bilan odatda foundation yili kerak',money:'Universitet stipendiyalari; Australia Awards asosan magistr uchun',note:'Viza: Student visa (subclass 500), OSHC sug\'urtasi.'},
+ 'Kanada':{dl:'15-yanvar – 1-mart atrofida',lang:'IELTS 6.5+',how:'Ontario: OUAC; boshqalar: universitet portali',docs:'Attestat va transkript; ayrim universitetlar qo\'shimcha (AP, SAT) so\'raydi',money:'Kirish stipendiyalari; Lester B. Pearson (Toronto) to\'liq stipendiyasi',note:'Viza: Study permit.'},
+ 'Germaniya':{dl:'15-iyul (qishki semestr), 15-yanvar (yozgi)',lang:'Nemischa dasturlar: TestDaF/DSH (C1); inglizcha: IELTS 6.5',how:'uni-assist yoki universitet portali',docs:'O\'zbek attestati to\'g\'ridan-to\'g\'ri tan olinmaydi: Studienkolleg + Feststellungsprüfung yoki O\'zbekistonda 1–2 kurs o\'qish',money:'Davlat universitetlarida o\'qish deyarli bepul; DAAD stipendiyalari',note:'Viza: milliy viza D, bloklangan hisob (Sperrkonto).'},
+ 'Fransiya':{dl:'Dekabr – mart (Campus France orqali)',lang:'Fransuzcha: DELF B2; inglizcha: IELTS 6.5',how:'Campus France "Études en France" platformasi',docs:'Attestat, motivatsion xat, til sertifikati',money:'Eiffel (magistr), universitet grantlari',note:''},
+ 'Janubiy Koreya':{dl:'Kuzgi semestr: mart – may; bahorgi: sentabr – noyabr',lang:'TOPIK 3+ yoki IELTS 5.5–6.5',how:'Universitet portali; GKS: elchixona yoki universitet orqali',docs:'Attestat (apostil), transkript, o\'qish rejasi, moliyaviy kafolat',money:'GKS hukumat stipendiyasi (fevral – mart), universitet grantlari 30–100%',note:'Viza: D-2.'},
+ 'Yaponiya':{dl:'MEXT: aprel – may (elchixona); inglizcha dasturlar: noyabr – fevral',lang:'Yaponcha: JLPT N2/EJU; inglizcha: IELTS 6.0+',how:'MEXT elchixona orqali; universitet portali',docs:'Attestat, transkript, EJU natijasi (yaponcha dasturlar uchun)',money:'MEXT to\'liq stipendiyasi, JASSO',note:'Viza: Talaba (CoE hujjati).'},
+ 'Niderlandiya':{dl:'15-yanvar (cheklangan joylar), 1-may (boshqalar)',lang:'IELTS 6.0–6.5',how:'Studielink + universitet portali',docs:'Ayrim yo\'nalishlarda attestatga qo\'shimcha talab (foundation, matematika darajasi)',money:'Holland Scholarship, universitet stipendiyalari',note:''},
+ 'Malayziya':{dl:'Yil davomida, bir necha qabul',lang:'IELTS 5.5–6.0',how:'Universitet portali',docs:'Attestat, transkript; ayrim yo\'nalishlarda foundation',money:'Narxlari nisbatan arzon',note:''},
+ 'Belgiya':{dl:'1-mart (viza kerak bo\'lganlar uchun, KU Leuven)',lang:'Inglizcha dasturlar: IELTS 6.5',how:'Universitet portali',docs:'Bakalavr asosan golland/fransuz tilida; attestat ekvivalentligi',money:'Master Mind (magistr), universitet grantlari',note:''},
+ 'Saudiya Arabistoni':{dl:'Universitet e\'loniga qarab (odatda qish – bahor)',lang:'IELTS/TOEFL, ba\'zan arab tili',how:'Study in Saudi portali, universitet sayti',docs:'Attestat, transkript, tavsiyanoma',money:'KFUPM va boshqa universitetlarda to\'liq stipendiyali dasturlar',note:''},
+ 'Yangi Zelandiya':{dl:'Dekabr boshigacha (fevral qabuli uchun)',lang:'IELTS 6.0–6.5',how:'Universitet portali',docs:'O\'zbek attestati bilan foundation talab qilinishi mumkin',money:'Universitet stipendiyalari',note:''},
+ 'Shvetsiya':{dl:'15-yanvar (kuzgi qabul, universityadmissions.se)',lang:'IELTS 6.5 (English 6)',how:'universityadmissions.se',docs:'Attestat va transkript, matematika talablari',money:'Xalqaro talabalar uchun pullik; universitet stipendiyalari; Swedish Institute (magistr)',note:''},
+ 'Irlandiya':{dl:'Fevral – iyul (to\'g\'ridan-to\'g\'ri ariza)',lang:'IELTS 6.5',how:'Universitet portali',docs:'Attestat, transkript; ayrim universitetlar foundation so\'raydi',money:'Government of Ireland stipendiyasi, universitet grantlari',note:''},
+ 'Argentina':{dl:'Qabul davrlari universitetga qarab',lang:'Ispan tili',how:'UBA: tayyorlov kursi (CBC) orqali',docs:'Attestat tan olinishi, ispan tili',money:'Davlat universitetlarida o\'qish bepul',note:''},
+ 'Italiya':{dl:'Noyabr – aprel (Politecnico di Milano bir necha bosqich)',lang:'IELTS 6.0+',how:'Universitet portali + Universitaly',docs:'Attestat, kirish testi (masalan, TOLC yoki SAT)',money:'Hududiy DSU stipendiyalari (daromadga qarab)',note:''},
+ 'Daniya':{dl:'15-mart (optagelse.dk)',lang:'IELTS 6.5 (English B)',how:'optagelse.dk',docs:'Attestatga qo\'shimcha talablar, matematika darajasi',money:'Yevropa Ittifoqidan tashqari talabalar uchun pullik; universitet stipendiyalari',note:''}
+};
+/* ---------- graduates ---------- */
+const PERKS=[
+ ['Sertifikat bilan maksimal ball','Chet tili bo\'yicha B2 va undan yuqori milliy yoki xalqaro sertifikat (masalan, IELTS) hamda fanlar bo\'yicha milliy sertifikat egalariga shu fandan test topshirmasdan maksimal ball beriladi. Sertifikatning amal qilish muddatini tekshiring.','https://infoedu.uz/sertifikatlarning-amal-qilish-muddati-va-ularni-tekshirish-qoidalari'],
+ ['Minimal o\'tish bali','2026-yilda bakalavriatga minimal o\'tish bali 56,7 bo\'ldi. Shu balldan yuqori to\'plab, tavsiya etilmaganlar vakant o\'rinlar uchun qo\'shimcha tanlovda qatnasha oladi.','https://talimxabarlari.uz/77600/'],
+ ['Tibbiyotga yangi chegara','2027/2028-o\'quv yilidan tibbiyot va farmatsevtika yo\'nalishlariga kirishda minimal chegara maksimal ballning 60 foizi bo\'ladi.','https://talimxabarlari.uz/79100/'],
+ ['Hududiy kvotalar','2026/2027-o\'quv yilida Qoraqalpog\'iston yoshlari uchun 500 ta maqsadli qabul o\'rni va viloyat OTMlarida 6 500 ta qo\'shimcha qabul o\'rni ajratildi.','https://talimxabarlari.uz/79756/'],
+ ['Kira olmaganlar uchun yo\'llar','Vakant o\'rinlar tanlovi, tabaqalashtirilgan kontrakt, qo\'shma ta\'lim dasturlari, nodavlat va xorijiy OTM filiallari kabi qo\'shimcha imkoniyatlar bor.','https://talimxabarlari.uz/77119/'],
+ ['Qo\'shma dasturlar afzalligi','Ikki diplom; chet tilida o\'qib bitirganlar magistraturaga hujjat topshirishda til sertifikatidan ozod etiladi (PF-58, 2026). Kamida B1 sertifikat bilan til imtihonisiz qabul (SamDU).','https://fiep.admission.samdu.uz/qabul2024'],
+ ['Top-300 diplomi uchun ustama','Xalqaro reytingda top-300 ga kirgan xorijiy OTM bitiruvchilariga davlat tashkilotlarida maoshga 40% ustama (PF-6260, 2021).','https://fiep.admission.samdu.uz/qabul2024'],
+ ['Prezident va nomli stipendiyalar','Iqtidorli talabalar uchun davlat stipendiyalari: test sinovlari va tanlov orqali beriladi (2026-yilda 10-oktabrda test bo\'lgan).','https://gov.uz/oz/edu/news/view/228181'],
+ ['Olimpiada g\'oliblari','Xalqaro va respublika fan olimpiadalari sovrindorlariga qabulda imtiyozlar beriladi. Shartlar har yilgi qabul qarorida e\'lon qilinadi.','https://internationalolympiad.uzedu.uz/en']
+];
+const PREP=[
+ ['docs','Hujjatlar',['O\'zbekistonda: pasport yoki ID karta, OneID orqali my.uzbmb.uz da ro\'yxatdan o\'tish','Attestat yoki diplom (maktab, akademik litsey, kollej, texnikum) va ilovasi','3x4 rasm (oq fon), sertifikatlar (milliy, IELTS, CEFR)','Xorij uchun: xorijga chiqish pasporti (kamida 18 oy amal qilsin)','Attestat va transkriptning notarial tarjimasi va apostili','Motivatsion xat yoki esse, 2–3 ta tavsiyanoma','CV va portfolio: platformadagi PDF portfoliodan foydalaning','Moliyaviy kafolat (bank ko\'chirmasi yoki homiy xati), tibbiy ma\'lumotnoma']],
+ ['exams','Imtihonlar',['DTM kirish testi: majburiy fanlar va ikki mutaxassislik fani','Milliy sertifikat: fan bo\'yicha maksimal ball imkoniyati','Ingliz tili: IELTS Academic, TOEFL iBT yoki Duolingo English Test','SAT yoki ACT (AQSH), A-level, AP yoki IB (Buyuk Britaniya, Singapur, Gonkong)','Boshqa tillar: TOPIK (Koreya), HSK (Xitoy), JLPT/EJU (Yaponiya), TestDaF/DSH (Germaniya), DELF/DALF (Fransiya)','Sinov imtihonlarini kamida 3 oy oldin topshirib, natijani baholang']],
+ ['money','Stipendiyalar',['Davlat granti (O\'zbekiston OTMlari)','Prezident va nomli davlat stipendiyalari','El-yurt umidi jamg\'armasi: xorijda o\'qish grantlari','CSC (Xitoy), GKS (Koreya), MEXT (Yaponiya), Türkiye Bursları, Stipendium Hungaricum','DAAD (Germaniya), Chevening va Fulbright (asosan magistr)','Universitetlarning o\'z stipendiyalari: ariza bilan birga so\'raladi']],
+ ['life','Talabalar sharoiti',['Yotoqxona yoki ijara: ariza bilan birga joy so\'rang','Oylik xarajatni hisoblang: ijara, ovqat, transport, sug\'urta','Ishlash huquqi: ko\'p davlatlarda haftasiga 20 soatgacha ishlashga ruxsat','Talabalar tashkilotlari, klublar va karyera markazidan foydalaning','Sog\'liq sug\'urtasi majburiy bo\'lgan davlatlarni oldindan tekshiring']],
+ ['go','Ketish',['Qabul xati (offer) va kerakli hujjat: I-20, CAS, CoE, admission letter','Talaba vizasiga ariza: F-1, Student visa, D, D-2, X1','Bloklangan hisob yoki moliyaviy kafolat (Germaniya va boshqalar)','Chipta, sug\'urta, kelgach ro\'yxatdan o\'tish (registratsiya)','Elchixona va konsullik aloqalarini saqlab qo\'ying']],
+ ['study','O\'qish uslublari',['Kredit-modul tizimi (ECTS): har bir fan kredit beradi, GPA hisoblanadi','Mustaqil ta\'lim: ma\'ruzadan oldin o\'qib keling, seminarda fikr bildiring','Akademik halollik: plagiat qat\'iyan taqiqlanadi, manbaga havola qiling','Takrorlash usullari: Pomodoro (25+5 daqiqa), intervalli takrorlash, faol eslash','Professorning qabul soatlari (office hours) va LMS platformasidan foydalaning','Guruhda ishlash va taqdimot ko\'nikmalarini mashq qiling']]
+];
+let checks={};try{checks=JSON.parse(localStorage.getItem('yp-prep')||'{}')}catch(_){}
+const fmtD=s=>s?fmtU(s)+' '+s.slice(0,4):'';
+const optList=(arr,all)=>`<option value="">${all}</option>`+arr.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+const keepSel=(el,html)=>{const v=el.value;el.innerHTML=html;if([...el.options].some(o=>o.value===v))el.value=v};
+const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y));
+function renderGrad(){
+ const news=[...S.gnews].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('gnewsList').innerHTML=news.length?news.slice(0,12).map(n=>{const u=safeUrl(n.url);return `<article class="nw"><span class="tag wait">${esc(n.tag||'Yangilik')}</span><h4>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n.title)}</a>`:esc(n.title)}</h4><p>${esc(n.summary||'')}</p><span class="note">${esc(fmtD(n.date))}${n.source?' · '+esc(n.source):''}</span></article>`}).join(''):'<p class="empty">Yangiliklar hali yo\'q. Agent keyingi tekshiruvda qo\'shadi.</p>';
+ const adm=[...S.adm].sort((a,b)=>(a.start||'').localeCompare(b.start||''));
+ $('admList').innerHTML=adm.length?adm.map(a=>{const past=(a.end||a.start)<TODAY,u=safeUrl(a.src);const dd=Math.round((parse(a.start)-parse(TODAY))/864e5);
+  return `<li class="${past?'past':''}" data-a="${esc(a.id)}"><div class="tld"><b>${esc(fmtU(a.start))}</b><span>${esc(a.start.slice(0,4))}</span></div><div><div class="tlh"><span class="tag ${a.scope==='xorij'?'tt':'ok'}" style="--t:#3a86ff">${a.scope==='xorij'?'Xorij':a.scope==='shaxsiy'?'Shaxsiy':'O\'zbekiston'}</span>${a.conf?'<span class="tag ok">Tasdiqlangan</span>':'<span class="tag wait">Taxminiy</span>'}${!past&&dd>=0&&dd<=30?`<span class="tag warn">${dd===0?'Bugun':dd+' kun qoldi'}</span>`:''}</div>
+  <b class="tlt">${esc(a.title)}</b>${a.end&&a.end!==a.start?`<span class="note"> · ${esc(fmtD(a.start))} – ${esc(fmtD(a.end))}</span>`:''}${a.note?`<div class="note">${esc(a.note)}</div>`:''}
+  <div class="row">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Manba</a>`:''}<button data-aedit>Tahrirlash</button><button data-adel>O'chirish</button></div></div></li>`}).join(''):'<p class="empty">Sanalar hali kiritilmagan.</p>';
+ keepSel($('uniCity'),optList(uniq(S.unis.map(u=>u.city)),'Barcha shaharlar'));keepSel($('uniType'),optList(uniq(S.unis.map(u=>u.type)),'Barcha turlar'));
+ const q=$('uniQ').value.trim().toLowerCase(),uc=$('uniCity').value,ut=$('uniType').value;
+ const unis=S.unis.filter(u=>(!uc||u.city===uc)&&(!ut||u.type===ut)&&(!q||(u.name+' '+(u.note||'')).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
+ $('uniList').innerHTML=unis.length?unis.map(u=>{const s=safeUrl(u.site),jc=S.joint.filter(j=>j.uzUni===u.name).length;
+  return `<article class="uc" data-u="${esc(u.id)}"><div class="uch"><span class="av" style="background:${avc(u.id)}">${esc(initials(u.short||u.name))}</span><div><h4>${esc(u.name)}</h4><span class="note">${esc(u.city)} · ${esc(u.type)}</span></div></div>${u.note?`<p>${esc(u.note)}</p>`:''}
+  <div class="ucs"><span>Bandlik: <b>${u.empRate?esc(u.empRate)+'%':'—'}</b></span><span>Oylik: <b>${u.salMin||u.salMax?esc(u.salMin||'?')+'–'+esc(u.salMax||'?')+' mln so\'m':'—'}</b></span>${jc?`<span>Qo'shma dastur: <b>${jc}</b></span>`:''}</div>
+  <div class="row">${s?`<a class="btn" href="${esc(s)}" target="_blank" rel="noopener">Sayt</a>`:''}<button data-uedit>Tahrirlash</button></div></article>`}).join(''):'<p class="empty">Mos universitet topilmadi.</p>';
+ renderOpps();
+ const J=S.joint;
+ keepSel($('jCountry'),optList(uniq(J.map(j=>j.country)),'Barcha davlatlar'));
+ const jc=$('jCountry').value;
+ keepSel($('jUni'),optList(uniq(J.filter(j=>!jc||j.country===jc).map(j=>j.uzUni)),'Barcha O\'zbekiston OTMlari'));
+ const ju=$('jUni').value;
+ keepSel($('jPartner'),optList(uniq(J.filter(j=>(!jc||j.country===jc)&&(!ju||j.uzUni===ju)).map(j=>j.partner)),'Barcha hamkor universitetlar'));
+ keepSel($('jDir'),optList(uniq(J.filter(j=>(!jc||j.country===jc)&&(!ju||j.uzUni===ju)).map(j=>j.direction)),'Barcha yo\'nalishlar'));
+ const jp=$('jPartner').value,jd=$('jDir').value,jg=$('jDeg').value,jq=$('jQ').value.trim().toLowerCase();
+ const jl=J.filter(j=>(!jc||j.country===jc)&&(!ju||j.uzUni===ju)&&(!jp||j.partner===jp)&&(!jd||j.direction===jd)&&(!jg||j.degree===jg)&&(!jq||[j.direction,j.uzUni,j.partner,j.country].join(' ').toLowerCase().includes(jq)));
+ $('jointCount').textContent=`${jl.length} ta dastur ko'rsatilmoqda, jami ${J.length} ta`;
+ $('jointTbl').tBodies[0].innerHTML=jl.length?jl.map(j=>{const u=safeUrl(j.src);return `<tr><td><b>${esc(j.direction)}</b></td><td>${esc(j.uzUni)}</td><td>${esc(j.partner)}</td><td>${esc(j.country)}</td><td>${esc(j.degree)}</td><td class="nw2">${esc(j.model||'—')}</td><td>${esc(j.lang||'—')}</td><td class="num">${esc(j.quota||'—')}</td><td>${esc(j.fee||'—')}</td><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Ochish</a>`:''}</td></tr>`}).join(''):'<tr><td colspan="10" class="note">Filtrga mos dastur yo\'q.</td></tr>';
+ $('perks').innerHTML=PERKS.map(p=>`<article class="pk"><h4>${esc(p[0])}</h4><p>${esc(p[1])}</p><a href="${esc(p[2])}" target="_blank" rel="noopener">Manba</a></article>`).join('');
+ const eb=[['Xorijiy OTM filiallari',49.8],['Nodavlat OTMlar',46.7],['Mamlakat o\'rtachasi',42.9],['Davlat OTMlari',42.1]];
+ $('empBars').innerHTML=eb.map(([l,v])=>`<div class="br"><span>${l}</span><i><em style="width:${v/60*100}%"></em></i><b>${v}%</b></div>`).join('');
+ const eu=S.unis.filter(u=>u.empRate||u.salMin||u.salMax||u.career);
+ $('empTbl').tBodies[0].innerHTML=eu.length?eu.map(u=>{const s=safeUrl(u.empSrc);return `<tr><td><b>${esc(u.name)}</b></td><td class="num">${u.empRate?esc(u.empRate)+'%':'—'}</td><td class="num">${u.salMin?esc(u.salMin)+' mln':'—'}</td><td class="num">${u.salMax?esc(u.salMax)+' mln':'—'}</td><td>${esc(u.career||'—')}</td><td>${s?`<a href="${esc(s)}" target="_blank" rel="noopener">Ochish</a>`:''}</td></tr>`}).join(''):'<tr><td colspan="6" class="note">Universitetlar bo\'yicha rasmiy bandlik hisobotlari hali kiritilmagan. Universitet kartasidagi "Tahrirlash" orqali qo\'shing.</td></tr>';
+ keepSel($('topC'),optList(uniq(TOP.map(t=>t[2])),'Barcha davlatlar'));
+ const tq=$('topQ').value.trim().toLowerCase(),tc=$('topC').value;
+ const tl=TOP.filter(t=>(!tc||t[2]===tc)&&(!tq||t[1].toLowerCase().includes(tq)));
+ $('topTbl').tBodies[0].innerHTML=tl.map(t=>{const r=CR[t[2]]||{};return `<tr><td class="num"><b>${t[0]}</b></td><td>${esc(t[1])}</td><td>${esc(t[2])}</td><td>${esc(r.dl||'—')}</td><td>${esc(r.lang||'—')}</td></tr>`}).join('')||'<tr><td colspan="5" class="note">Topilmadi.</td></tr>';
+ const cnt={};TOP.forEach(t=>cnt[t[2]]=(cnt[t[2]]||0)+1);
+ $('rules').innerHTML=Object.entries(CR).sort((a,b)=>(cnt[b[0]]||0)-(cnt[a[0]]||0)).map(([c,r])=>`<details class="rl"${tc===c?' open':''}><summary><b>${esc(c)}</b><span class="note">${cnt[c]||0} ta top-100 universitet · ${esc(r.dl)}</span></summary><dl><dt>Ariza</dt><dd>${esc(r.how)}</dd><dt>Muddat</dt><dd>${esc(r.dl)}</dd><dt>Til</dt><dd>${esc(r.lang)}</dd><dt>Hujjatlar</dt><dd>${esc(r.docs)}</dd><dt>Moliya</dt><dd>${esc(r.money)}</dd>${r.note?`<dt>Eslatma</dt><dd>${esc(r.note)}</dd>`:''}</dl></details>`).join('');
+ $('prep').innerHTML=PREP.map(([k,t,items])=>{const done=items.filter((_,i)=>checks[k+i]).length;return `<details class="pp" open><summary><b>${esc(t)}</b><span class="tag ${done===items.length?'ok':'wait'}">${done}/${items.length}</span></summary><ul>${items.map((it,i)=>`<li><label class="ck"><input type="checkbox" data-ck="${k+i}"${checks[k+i]?' checked':''}> ${esc(it)}</label></li>`).join('')}</ul></details>`}).join('');
+}
+$('gnav').addEventListener('click',x=>{const b=x.target.closest('[data-go]');if(b)$(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+['uniQ','uniCity','uniType','topQ','topC','jCountry','jUni','jPartner','jDir','jDeg','jQ'].forEach(id=>$(id).addEventListener(/Q$/.test(id)?'input':'change',renderGrad));
+$('jClear').onclick=()=>{['jCountry','jUni','jPartner','jDir','jDeg'].forEach(id=>$(id).value='');$('jQ').value='';renderGrad()};
+$('prep').addEventListener('change',x=>{const c=x.target.dataset.ck;if(!c)return;checks[c]=x.target.checked;try{localStorage.setItem('yp-prep',JSON.stringify(checks))}catch(_){}renderGrad()});
+let admEdit=null;
+$('admReset').onclick=()=>{admEdit=null;$('admForm').reset();msg($('admMsg'),'')};
+$('admList').addEventListener('click',async x=>{
+ const li=x.target.closest('[data-a]');if(!li)return;const a=S.adm.find(y=>y.id===li.dataset.a);if(!a)return;
+ if(x.target.closest('[data-aedit]')){admEdit=a.id;$('admTitle').value=a.title||'';$('admStart').value=a.start||'';$('admEnd').value=a.end||'';$('admScope').value=a.scope||'uz';$('admConf').checked=!!a.conf;$('admNote').value=a.note||'';$('admSrc').value=a.src||'';$('admTitle').focus()}
+ else if(x.target.closest('[data-adel]')){const b=x.target.closest('[data-adel]');if(b.dataset.sure)await del('adm',a.id);else{b.dataset.sure=1;b.textContent="O'chirilsinmi?"}}
+});
+$('admForm').addEventListener('submit',async f=>{
+ f.preventDefault();const o={id:admEdit||nid('a'),title:$('admTitle').value.trim(),start:$('admStart').value,end:$('admEnd').value,scope:$('admScope').value,conf:$('admConf').checked,note:$('admNote').value.trim(),src:safeUrl($('admSrc').value.trim())};
+ try{await put('adm',o);msg($('admMsg'),'Saqlandi. Sana taqvimda ham ko\'rinadi.');admEdit=null;f.target.reset()}catch(_){msg($('admMsg'),"Saqlab bo'lmadi.",1)}
+});
+$('uniList').addEventListener('click',x=>{const b=x.target.closest('[data-uedit]');if(b)openUni(b.closest('[data-u]').dataset.u)});
+function openUni(id){
+ const u=S.unis.find(y=>y.id===id);if(!u)return;dlgId=null;
+ $('dlgc').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px"><h2>${esc(u.name)}</h2><button data-x aria-label="Yopish">✕</button></div>
+ <form class="form" id="uniForm"><div class="f2"><label>Bandlik, %<input id="ufRate" inputmode="decimal" value="${esc(u.empRate||'')}"></label><label>Minimal oylik, mln so'm<input id="ufMin" inputmode="decimal" value="${esc(u.salMin||'')}"></label><label>Maksimal oylik, mln so'm<input id="ufMax" inputmode="decimal" value="${esc(u.salMax||'')}"></label></div>
+ <label>Eng yuqori karyera natijasi<input id="ufCareer" value="${esc(u.career||'')}" placeholder="masalan, bitiruvchi xalqaro kompaniyada bo'lim rahbari"></label>
+ <label>Bandlik ma'lumoti manbasi<input id="ufSrc" type="url" value="${esc(u.empSrc||'')}" placeholder="https://..."></label>
+ <label>Qisqa tavsif<textarea id="ufNote" rows="3">${esc(u.note||'')}</textarea></label>
+ <button class="pri" type="submit">Saqlash</button><div class="msg" id="ufMsg" role="status"></div></form>`;
+ if(!dlg.open)dlg.showModal();
+ $('uniForm').onsubmit=async f=>{f.preventDefault();try{await put('unis',{...u,empRate:$('ufRate').value.trim(),salMin:$('ufMin').value.trim(),salMax:$('ufMax').value.trim(),career:$('ufCareer').value.trim(),empSrc:safeUrl($('ufSrc').value.trim()),note:$('ufNote').value.trim()});dlg.close()}catch(_){msg($('ufMsg'),"Saqlab bo'lmadi.",1)}};
+}
+$('jointForm').addEventListener('submit',async f=>{
+ f.preventDefault();const o={id:nid('j'),direction:$('jfDir').value.trim(),uzUni:$('jfUni').value.trim(),partner:$('jfPartner').value.trim(),country:$('jfCountry').value.trim(),degree:$('jfDeg').value,model:$('jfModel').value.trim(),lang:$('jfLang').value.trim(),quota:$('jfQuota').value.trim(),fee:$('jfFee').value.trim(),src:safeUrl($('jfSrc').value.trim()),year:'2026/2027'};
+ try{await put('joint',o);msg($('jfMsg'),"Qo'shildi.");f.target.reset()}catch(_){msg($('jfMsg'),"Saqlab bo'lmadi.",1)}
+});
+
+/* ---------- opportunities (agent 2) ---------- */
+const OKIND={"Imtiyozli imtihon": "#d9480f", "Suhbat": "#7b2fe0", "Ichki test": "#2b50d8", "Olimpiada imtiyozi": "#a35f00", "Grant-stipendiya": "#2b8a3e", "Erta qabul": "#0a6c8f"};
+let of='approved';
+function renderOpps(){
+ const O=S.opps,nw=O.filter(o=>(o.status||'new')==='new').length,ap=O.filter(o=>o.status==='approved').length;
+ const m=S.meta.find(x=>x.id==='opps-scan');
+ $('oppInfo').textContent=`${ap} ta tasdiqlangan · ${nw} ta yangi`+(m?` · oxirgi qidiruv: ${tsU(m.at)}`:'');
+ document.querySelectorAll('[data-of]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.of===of);if(b.dataset.of==='new')b.textContent=nw?`Yangi topilgan (${nw})`:'Yangi topilgan'});
+ const base=O.filter(o=>(o.status||'new')===of);
+ keepSel($('oCountry'),optList(uniq(base.map(o=>o.country)),'Barcha davlatlar'));
+ const oc=$('oCountry').value;
+ keepSel($('oKind'),optList(uniq(base.filter(o=>!oc||o.country===oc).map(o=>o.kind)),'Barcha turlar'));
+ const ok=$('oKind').value;
+ keepSel($('oUni'),optList(uniq(base.filter(o=>(!oc||o.country===oc)&&(!ok||o.kind===ok)).map(o=>o.uni)),'Barcha universitetlar'));
+ const ou=$('oUni').value,oq=$('oQ').value.trim().toLowerCase(),oo=$('oOpen').checked;
+ const L=base.filter(o=>(!oc||o.country===oc)&&(!ok||o.kind===ok)&&(!ou||o.uni===ou)&&(!oo||!(o.deadline&&o.deadline<TODAY))&&(!oq||[o.title,o.uni,o.req,o.offer,o.country].join(' ').toLowerCase().includes(oq)))
+  .sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+ $('oppList').innerHTML=L.length?L.map(o=>{const u=safeUrl(o.url),c=OKIND[o.kind]||'#0a6c8f',dd=o.deadline?Math.round((parse(o.deadline)-parse(TODAY))/864e5):null;
+  return `<article class="op" style="--t:${c}" data-o="${esc(o.id)}"><div class="oph"><span class="tag tt" style="--t:${c}">${esc(o.kind||'Imkoniyat')}</span>${dd!=null&&dd>=0&&dd<=30?`<span class="tag warn">${dd===0?'Bugun':dd+' kun qoldi'}</span>`:''}</div>
+  <h4>${esc(o.title)}</h4><span class="note">${esc(o.uni||'')}${o.country?' · '+esc(o.country):''}</span>
+  <dl>${o.req?`<dt>Talablar</dt><dd>${esc(o.req)}</dd>`:''}${o.offer?`<dt>Taklif</dt><dd>${esc(o.offer)}</dd>`:''}${o.deadline?`<dt>Ariza muddati</dt><dd><b>${esc(fmtD(o.deadline))}</b></dd>`:''}${o.examDate?`<dt>Imtihon/suhbat</dt><dd>${esc(fmtD(o.examDate))}</dd>`:''}</dl>
+  <div class="izoh"><b>Izoh:</b> ${u?`Manba — <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//,'').slice(0,60))}</a>`:'manba ko\'rsatilmagan'}${o.found?' · topildi: '+esc(fmtD(String(o.found).slice(0,10))):''}${o.note&&!/^Manba:/.test(o.note)?' · '+esc(o.note):''}</div>
+  <div class="row">${of!=='approved'?'<button class="pri" data-oa="ok">Tasdiqlash</button>':''}${of!=='rejected'?'<button data-oa="rej">Rad etish</button>':''}<button data-oa="edit">Tahrirlash</button></div></article>`}).join(''):`<p class="empty">${of==='new'?"Yangi topilma yo'q. Agent keyingi qidiruvda saytlarni yana ko'rib chiqadi.":of==='approved'?"Tasdiqlangan imkoniyat hali yo'q. \"Yangi topilgan\" ro'yxatini ko'rib chiqing.":"Bu yerda hozircha hech narsa yo'q."}</p>`;
+}
+document.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{of=b.dataset.of;renderOpps()});
+['oCountry','oKind','oUni','oOpen'].forEach(id=>$(id).addEventListener('change',renderOpps));$('oQ').addEventListener('input',renderOpps);
+$('oppList').addEventListener('click',async x=>{
+ const b=x.target.closest('[data-oa]');if(!b)return;const o=S.opps.find(y=>y.id===b.closest('[data-o]').dataset.o);if(!o)return;
+ try{if(b.dataset.oa==='ok'){await put('opps',{...o,status:'approved'});toast('Tasdiqlandi: "Tasdiqlangan" bo\'limiga o\'tdi.')}
+ else if(b.dataset.oa==='rej'){await put('opps',{...o,status:'rejected'});toast('Rad etildi: "Rad etilgan" bo\'limiga o\'tdi.')}
+ else openOpp(o)}catch(_){}
+});
+function openOpp(o){
+ dlgId=null;const kinds=Object.keys(OKIND);
+ $('dlgc').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px"><h2>Imkoniyatni tahrirlash</h2><button data-x aria-label="Yopish">✕</button></div>
+ <form class="form" id="oppForm"><label>Nomi<input id="ofT" required value="${esc(o.title||'')}"></label>
+ <div class="f2"><label>Universitet<input id="ofU" value="${esc(o.uni||'')}"></label><label>Davlat<input id="ofC" value="${esc(o.country||'')}"></label>
+ <label>Turi<select id="ofK">${kinds.map(k=>`<option${k===o.kind?' selected':''}>${esc(k)}</option>`).join('')}</select></label><label>Ariza muddati<input id="ofD" type="date" value="${esc(o.deadline||'')}"></label><label>Imtihon yoki suhbat sanasi<input id="ofE" type="date" value="${esc(o.examDate||'')}"></label><label>Manba<input id="ofS" type="url" value="${esc(o.url||'')}"></label></div>
+ <label>Talablar<textarea id="ofR" rows="3">${esc(o.req||'')}</textarea></label><label>Taklif<textarea id="ofO" rows="2">${esc(o.offer||'')}</textarea></label>
+ <button class="pri" type="submit">Saqlash</button><div class="msg" id="ofMsg" role="status"></div></form>`;
+ if(!dlg.open)dlg.showModal();
+ $('oppForm').onsubmit=async f=>{f.preventDefault();try{await put('opps',{...o,title:$('ofT').value.trim(),uni:$('ofU').value.trim(),country:$('ofC').value.trim(),kind:$('ofK').value,deadline:$('ofD').value,examDate:$('ofE').value,url:safeUrl($('ofS').value.trim()),req:$('ofR').value.trim(),offer:$('ofO').value.trim()});dlg.close()}catch(_){msg($('ofMsg'),"Saqlab bo'lmadi.",1)}};
+}
+
+/* ---------- shell ---------- */
+function renderFigs(){
+ const y=view.getFullYear(),m=view.getMonth(),k=y+'-'+pad(m+1);
+ const n=S.events.filter(e=>(e.start||'').startsWith(k)).length,r=S.regs.length,w=S.regs.filter(r=>r.status==='winner'||r.status==='prize').length;
+ $('figs').innerHTML=`<div><b>${n}</b><span>tadbir shu oyda</span></div><div><b>${r}</b><span>ro'yxatga olingan</span></div><div><b>${w}</b><span>sovrinli o'rin</span></div>`;
+}
+function render(){for(const f of [renderY,renderCal,renderStudents,renderPortfolio,renderFigs,renderFinder,renderGrad,renderOtm,renderKasb,()=>{if(dlgId&&dlg.open)renderDlg()}]){try{f()}catch(e){console.error('render',f.name,e)}}}
+const VIEWS=['taqvim','yonalish','tadbir-qoshish','oquvchilar','izlovchi','bitiruvchilar','portfolio','kasb'];
+function route(){let h=location.hash.slice(1);const ym=/^y\/(\w+)$/.exec(h);if(ym){ycat=CATS[ym[1]]?ym[1]:'fan';h='yonalish';scrollTo(0,0)}const km=/^k\/(\w+)$/.exec(h);if(km){kcar=CAR[km[1]]?km[1]:'dev';h='kasb';scrollTo(0,0)}const v=VIEWS.includes(h)?h:'taqvim';for(const x of VIEWS)$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));pop.style.display='none';renderY();renderKasb()}
+addEventListener('hashchange',route);
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);render()};
+$('next').onclick=()=>{view.setMonth(view.getMonth()+1);render()};
+$('today').onclick=()=>{view=new Date();view.setDate(1);render()};
+route();render();
+}
+</script>
+</body>
+</html>
