@@ -2,6 +2,8 @@
 
 Maktab o'quvchilari uchun yutuqlar portfoliosi va tanlovlar platformasi. Butun ilova bitta fayl: `index.html`.
 
+- **TZ.md**: to'liq konsepsiya, ishlash mexanizmi va texnik topshiriq.
+
 ## Bo'limlar
 - **Taqvim**: 5 yo'nalish (fan, sport, IT, ijod, volontyorlik) bo'yicha tanlovlar; har yo'nalishning alohida sahifasi bor (`#y/<yo'nalish>`).
 - **O'quvchilar va portfolio**: tadbirlarga avtomatik ro'yxatdan o'tkazish, natijalar, 5 tilda PDF eksport.
